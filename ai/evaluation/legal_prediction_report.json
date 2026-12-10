@@ -1,0 +1,56 @@
+{
+    "top_1_accuracy_percent": 34.18,
+    "top_1_accuracy_on_represented_targets_percent": 34.21,
+    "top_1_correct": 2412,
+    "top_3_accuracy_percent": 52.47,
+    "top_3_accuracy_on_represented_targets_percent": 52.52,
+    "top_3_correct": 3703,
+    "top_5_accuracy_percent": 60.34,
+    "top_5_accuracy_on_represented_targets_percent": 60.4,
+    "top_5_correct": 4258,
+    "total_positions": 7057,
+    "valid_positions": 7057,
+    "invalid_positions": 0,
+    "target_represented": 7050,
+    "target_unrepresented": 7,
+    "target_coverage_percent": 99.9,
+    "positions_with_legal_prediction": 7056,
+    "positions_without_legal_prediction": 1,
+    "legal_position_coverage_percent": 99.99,
+    "total_legal_moves": 213916,
+    "represented_legal_moves": 213582,
+    "average_legal_move_coverage_percent": 99.84,
+    "invalid_targets": 0,
+    "examples": [
+        {
+            "position_number": 1,
+            "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+            "actual_move": "e3",
+            "predicted_move": "e3"
+        },
+        {
+            "position_number": 2,
+            "fen": "rnbqkbnr/pp1ppppp/8/2p5/8/4P3/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+            "actual_move": "c3",
+            "predicted_move": "c3"
+        },
+        {
+            "position_number": 3,
+            "fen": "rnbqkbnr/pp1p1ppp/4p3/2p5/8/2P1P3/PP1P1PPP/RNBQKBNR w KQkq - 0 3",
+            "actual_move": "Qb3",
+            "predicted_move": "Qb3"
+        },
+        {
+            "position_number": 4,
+            "fen": "rnbqkbnr/1p1p1ppp/p3p3/2p5/8/1QP1P3/PP1P1PPP/RNB1KBNR w KQkq - 0 4",
+            "actual_move": "Nf3",
+            "predicted_move": "Nf3"
+        },
+        {
+            "position_number": 5,
+            "fen": "r1bqkbnr/1p1p1ppp/p1n1p3/2p5/8/1QP1PN2/PP1P1PPP/RNB1KB1R w KQkq - 2 5",
+            "actual_move": "d4",
+            "predicted_move": "d4"
+        }
+    ]
+}

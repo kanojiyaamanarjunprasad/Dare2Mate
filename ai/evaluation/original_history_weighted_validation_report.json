@@ -1,0 +1,423 @@
+{
+    "project": "Dare2Mate",
+    "evaluation_type": "Three-model validation-only legal move comparison",
+    "device": "cpu",
+    "models": {
+        "Original CNN": {
+            "model": "Original CNN",
+            "total_positions": 7057,
+            "represented_targets": 7050,
+            "unseen_targets": 7,
+            "target_coverage_percent": 99.90080770865806,
+            "legal_position_coverage_percent": 99.98582967266543,
+            "average_legal_move_coverage_percent": 99.84386394659586,
+            "top_k_accuracy_percent": {
+                "top_1": 34.17882953096216,
+                "top_3": 52.47272211988096,
+                "top_5": 60.33725379056256
+            },
+            "group_analysis": {
+                "piece": {
+                    "bishop": {
+                        "samples": 914,
+                        "top_k_accuracy_percent": {
+                            "top_1": 31.50984682713348,
+                            "top_3": 49.45295404814004,
+                            "top_5": 58.64332603938731
+                        }
+                    },
+                    "king": {
+                        "samples": 820,
+                        "top_k_accuracy_percent": {
+                            "top_1": 44.87804878048781,
+                            "top_3": 80.85365853658537,
+                            "top_5": 89.63414634146342
+                        }
+                    },
+                    "knight": {
+                        "samples": 1162,
+                        "top_k_accuracy_percent": {
+                            "top_1": 30.120481927710845,
+                            "top_3": 54.90533562822719,
+                            "top_5": 63.339070567986234
+                        }
+                    },
+                    "pawn": {
+                        "samples": 1847,
+                        "top_k_accuracy_percent": {
+                            "top_1": 48.29453167298322,
+                            "top_3": 63.50839198700595,
+                            "top_5": 70.5468327016784
+                        }
+                    },
+                    "queen": {
+                        "samples": 1569,
+                        "top_k_accuracy_percent": {
+                            "top_1": 29.700446144040793,
+                            "top_3": 41.491395793499045,
+                            "top_5": 49.01210962396431
+                        }
+                    },
+                    "rook": {
+                        "samples": 738,
+                        "top_k_accuracy_percent": {
+                            "top_1": 6.504065040650407,
+                            "top_3": 17.073170731707318,
+                            "top_5": 24.254742547425472
+                        }
+                    }
+                },
+                "phase": {
+                    "endgame": {
+                        "samples": 448,
+                        "top_k_accuracy_percent": {
+                            "top_1": 22.991071428571427,
+                            "top_3": 53.125,
+                            "top_5": 65.625
+                        }
+                    },
+                    "middlegame": {
+                        "samples": 1117,
+                        "top_k_accuracy_percent": {
+                            "top_1": 17.367949865711726,
+                            "top_3": 35.36257833482542,
+                            "top_5": 44.31512981199642
+                        }
+                    },
+                    "opening": {
+                        "samples": 5485,
+                        "top_k_accuracy_percent": {
+                            "top_1": 38.55970829535096,
+                            "top_3": 55.97082953509571,
+                            "top_5": 63.24521422060164
+                        }
+                    }
+                },
+                "frequency": {
+                    "frequent": {
+                        "samples": 1052,
+                        "top_k_accuracy_percent": {
+                            "top_1": 24.14448669201521,
+                            "top_3": 43.72623574144487,
+                            "top_5": 53.5171102661597
+                        }
+                    },
+                    "rare": {
+                        "samples": 179,
+                        "top_k_accuracy_percent": {
+                            "top_1": 1.1173184357541899,
+                            "top_3": 2.2346368715083798,
+                            "top_5": 3.910614525139665
+                        }
+                    },
+                    "regular": {
+                        "samples": 1920,
+                        "top_k_accuracy_percent": {
+                            "top_1": 12.083333333333334,
+                            "top_3": 30.46875,
+                            "top_5": 39.635416666666664
+                        }
+                    },
+                    "uncommon": {
+                        "samples": 289,
+                        "top_k_accuracy_percent": {
+                            "top_1": 2.422145328719723,
+                            "top_3": 4.498269896193772,
+                            "top_5": 6.920415224913495
+                        }
+                    },
+                    "very_frequent": {
+                        "samples": 3610,
+                        "top_k_accuracy_percent": {
+                            "top_1": 53.10249307479224,
+                            "top_3": 73.15789473684211,
+                            "top_5": 80.52631578947368
+                        }
+                    }
+                }
+            }
+        },
+        "History CNN": {
+            "model": "History CNN",
+            "total_positions": 7057,
+            "represented_targets": 7050,
+            "unseen_targets": 7,
+            "target_coverage_percent": 99.90080770865806,
+            "legal_position_coverage_percent": 99.98582967266543,
+            "average_legal_move_coverage_percent": 99.84386394659586,
+            "top_k_accuracy_percent": {
+                "top_1": 34.77398327901374,
+                "top_3": 53.45047470596571,
+                "top_5": 61.938500779368
+            },
+            "group_analysis": {
+                "piece": {
+                    "bishop": {
+                        "samples": 914,
+                        "top_k_accuracy_percent": {
+                            "top_1": 30.196936542669583,
+                            "top_3": 47.155361050328224,
+                            "top_5": 58.096280087527354
+                        }
+                    },
+                    "king": {
+                        "samples": 820,
+                        "top_k_accuracy_percent": {
+                            "top_1": 47.19512195121951,
+                            "top_3": 80.60975609756098,
+                            "top_5": 89.39024390243902
+                        }
+                    },
+                    "knight": {
+                        "samples": 1162,
+                        "top_k_accuracy_percent": {
+                            "top_1": 27.62478485370052,
+                            "top_3": 53.6144578313253,
+                            "top_5": 62.306368330464714
+                        }
+                    },
+                    "pawn": {
+                        "samples": 1847,
+                        "top_k_accuracy_percent": {
+                            "top_1": 49.864645370871685,
+                            "top_3": 65.34921494315105,
+                            "top_5": 73.25392528424473
+                        }
+                    },
+                    "queen": {
+                        "samples": 1569,
+                        "top_k_accuracy_percent": {
+                            "top_1": 31.35755258126195,
+                            "top_3": 44.48693435309114,
+                            "top_5": 51.75270873167622
+                        }
+                    },
+                    "rook": {
+                        "samples": 738,
+                        "top_k_accuracy_percent": {
+                            "top_1": 7.723577235772358,
+                            "top_3": 20.59620596205962,
+                            "top_5": 29.539295392953928
+                        }
+                    }
+                },
+                "phase": {
+                    "endgame": {
+                        "samples": 448,
+                        "top_k_accuracy_percent": {
+                            "top_1": 27.901785714285715,
+                            "top_3": 57.8125,
+                            "top_5": 69.19642857142857
+                        }
+                    },
+                    "middlegame": {
+                        "samples": 1117,
+                        "top_k_accuracy_percent": {
+                            "top_1": 18.352730528200535,
+                            "top_3": 36.0787824529991,
+                            "top_5": 45.29991047448523
+                        }
+                    },
+                    "opening": {
+                        "samples": 5485,
+                        "top_k_accuracy_percent": {
+                            "top_1": 38.72379216043756,
+                            "top_3": 56.70009115770283,
+                            "top_5": 64.81312670920693
+                        }
+                    }
+                },
+                "frequency": {
+                    "frequent": {
+                        "samples": 1052,
+                        "top_k_accuracy_percent": {
+                            "top_1": 23.859315589353614,
+                            "top_3": 46.7680608365019,
+                            "top_5": 56.93916349809886
+                        }
+                    },
+                    "rare": {
+                        "samples": 179,
+                        "top_k_accuracy_percent": {
+                            "top_1": 1.1173184357541899,
+                            "top_3": 2.2346368715083798,
+                            "top_5": 3.35195530726257
+                        }
+                    },
+                    "regular": {
+                        "samples": 1920,
+                        "top_k_accuracy_percent": {
+                            "top_1": 15.052083333333332,
+                            "top_3": 32.135416666666664,
+                            "top_5": 42.395833333333336
+                        }
+                    },
+                    "uncommon": {
+                        "samples": 289,
+                        "top_k_accuracy_percent": {
+                            "top_1": 2.768166089965398,
+                            "top_3": 6.5743944636678195,
+                            "top_5": 10.034602076124568
+                        }
+                    },
+                    "very_frequent": {
+                        "samples": 3610,
+                        "top_k_accuracy_percent": {
+                            "top_1": 52.742382271468145,
+                            "top_3": 73.13019390581718,
+                            "top_5": 80.96952908587257
+                        }
+                    }
+                }
+            }
+        },
+        "Weighted History CNN": {
+            "model": "Weighted History CNN",
+            "total_positions": 7057,
+            "represented_targets": 7050,
+            "unseen_targets": 7,
+            "target_coverage_percent": 99.90080770865806,
+            "legal_position_coverage_percent": 99.98582967266543,
+            "average_legal_move_coverage_percent": 99.84386394659586,
+            "top_k_accuracy_percent": {
+                "top_1": 33.58367578291058,
+                "top_3": 51.905909026498506,
+                "top_5": 60.195550517216944
+            },
+            "group_analysis": {
+                "piece": {
+                    "bishop": {
+                        "samples": 914,
+                        "top_k_accuracy_percent": {
+                            "top_1": 30.41575492341357,
+                            "top_3": 48.03063457330416,
+                            "top_5": 57.22100656455142
+                        }
+                    },
+                    "king": {
+                        "samples": 820,
+                        "top_k_accuracy_percent": {
+                            "top_1": 46.58536585365854,
+                            "top_3": 78.41463414634147,
+                            "top_5": 88.29268292682927
+                        }
+                    },
+                    "knight": {
+                        "samples": 1162,
+                        "top_k_accuracy_percent": {
+                            "top_1": 26.333907056798623,
+                            "top_3": 52.151462994836486,
+                            "top_5": 61.44578313253012
+                        }
+                    },
+                    "pawn": {
+                        "samples": 1847,
+                        "top_k_accuracy_percent": {
+                            "top_1": 47.915538711423935,
+                            "top_3": 62.80454791553871,
+                            "top_5": 69.57227937195452
+                        }
+                    },
+                    "queen": {
+                        "samples": 1569,
+                        "top_k_accuracy_percent": {
+                            "top_1": 29.891650732950925,
+                            "top_3": 43.91332058636074,
+                            "top_5": 52.1351179094965
+                        }
+                    },
+                    "rook": {
+                        "samples": 738,
+                        "top_k_accuracy_percent": {
+                            "top_1": 6.775067750677506,
+                            "top_3": 17.073170731707318,
+                            "top_5": 24.932249322493224
+                        }
+                    }
+                },
+                "phase": {
+                    "endgame": {
+                        "samples": 448,
+                        "top_k_accuracy_percent": {
+                            "top_1": 30.13392857142857,
+                            "top_3": 56.69642857142857,
+                            "top_5": 70.75892857142857
+                        }
+                    },
+                    "middlegame": {
+                        "samples": 1117,
+                        "top_k_accuracy_percent": {
+                            "top_1": 18.263205013428827,
+                            "top_3": 35.36257833482542,
+                            "top_5": 44.941808415398384
+                        }
+                    },
+                    "opening": {
+                        "samples": 5485,
+                        "top_k_accuracy_percent": {
+                            "top_1": 37.02825888787603,
+                            "top_3": 54.94986326344576,
+                            "top_5": 62.51595259799453
+                        }
+                    }
+                },
+                "frequency": {
+                    "frequent": {
+                        "samples": 1052,
+                        "top_k_accuracy_percent": {
+                            "top_1": 21.292775665399237,
+                            "top_3": 42.68060836501901,
+                            "top_5": 52.37642585551331
+                        }
+                    },
+                    "rare": {
+                        "samples": 179,
+                        "top_k_accuracy_percent": {
+                            "top_1": 2.793296089385475,
+                            "top_3": 4.4692737430167595,
+                            "top_5": 7.262569832402235
+                        }
+                    },
+                    "regular": {
+                        "samples": 1920,
+                        "top_k_accuracy_percent": {
+                            "top_1": 15.0,
+                            "top_3": 31.71875,
+                            "top_5": 41.66666666666667
+                        }
+                    },
+                    "uncommon": {
+                        "samples": 289,
+                        "top_k_accuracy_percent": {
+                            "top_1": 3.8062283737024223,
+                            "top_3": 11.072664359861593,
+                            "top_5": 15.570934256055363
+                        }
+                    },
+                    "very_frequent": {
+                        "samples": 3610,
+                        "top_k_accuracy_percent": {
+                            "top_1": 51.02493074792244,
+                            "top_3": 71.05263157894737,
+                            "top_5": 78.6426592797784
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "comparison_notes": [
+        "Only validation data was evaluated.",
+        "Training data was used only to calculate move-frequency groups.",
+        "The test dataset was not loaded or evaluated.",
+        "Original and history validation feature alignment was checked.",
+        "CSV target labels were verified against original feature move IDs.",
+        "All model predictions were filtered using legal chess moves.",
+        "Unseen validation targets count as incorrect in overall Top-K accuracy.",
+        "Frequency groups are calculated from training move counts.",
+        "Game phase uses an approximate material-based classification.",
+        "No Stockfish predictions or labels were used.",
+        "Model checkpoints and feature files were not modified.",
+        "Validation results are exploratory and do not prove generalization."
+    ]
+}

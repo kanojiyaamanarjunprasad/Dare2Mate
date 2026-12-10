@@ -1,0 +1,50 @@
+{
+    "total_incorrect_middlegame_predictions": 2806,
+    "successfully_analyzed": 2806,
+    "failed_positions": 0,
+    "positions_where_player_was_in_check": 225,
+    "actual_capture_counts": {
+        "not_capture": 2173,
+        "capture": 633
+    },
+    "predicted_capture_counts": {
+        "not_capture": 2474,
+        "capture": 332,
+        "captured_pawn": 185,
+        "captured_knight": 55,
+        "captured_rook": 22,
+        "captured_bishop": 65,
+        "captured_queen": 5
+    },
+    "actual_check_counts": {
+        "not_check": 2422,
+        "check": 384
+    },
+    "predicted_check_counts": {
+        "not_check": 2665,
+        "check": 141
+    },
+    "actual_captured_piece_counts": {
+        "pawn": 249,
+        "rook": 125,
+        "bishop": 109,
+        "queen": 60,
+        "knight": 90
+    },
+    "tactical_combinations": {
+        "both_quiet": 1634,
+        "missed_capture": 534,
+        "other": 262,
+        "missed_check": 250,
+        "both_capture": 91,
+        "both_check": 35
+    },
+    "percentages": {
+        "actual_moves_that_were_captures": 22.56,
+        "predicted_moves_that_were_captures": 11.83,
+        "actual_moves_that_gave_check": 13.68,
+        "predicted_moves_that_gave_check": 5.02,
+        "missed_capture_percentage": 19.03,
+        "missed_check_percentage": 8.91
+    }
+}

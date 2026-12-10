@@ -1,0 +1,144 @@
+{
+    "project": "Dare2Mate",
+    "model": "original_cnn",
+    "dataset": "validation",
+    "evaluation_method": "legal_move_filtered",
+    "total_validation_positions": 7057,
+    "evaluated_positions": 7050,
+    "incorrect_top1_predictions": 4638,
+    "top1_accuracy_percent": 34.21,
+    "top3_accuracy_percent": 52.52,
+    "top5_accuracy_percent": 60.4,
+    "invalid_positions": 0,
+    "invalid_targets": 0,
+    "unseen_targets": 7,
+    "positions_without_legal_predictions": 0,
+    "phase_analysis": {
+        "opening": {
+            "samples": 3458,
+            "correct_top1": 1768,
+            "incorrect_top1": 1690,
+            "top1_accuracy_percent": 51.13
+        },
+        "middlegame": {
+            "samples": 3399,
+            "correct_top1": 593,
+            "incorrect_top1": 2806,
+            "top1_accuracy_percent": 17.45
+        },
+        "endgame": {
+            "samples": 193,
+            "correct_top1": 51,
+            "incorrect_top1": 142,
+            "top1_accuracy_percent": 26.42
+        }
+    },
+    "frequency_analysis": {
+        "very_frequent": {
+            "samples": 3610,
+            "correct_top1": 1917,
+            "incorrect_top1": 1693,
+            "top1_accuracy_percent": 53.1
+        },
+        "frequent": {
+            "samples": 1052,
+            "correct_top1": 254,
+            "incorrect_top1": 798,
+            "top1_accuracy_percent": 24.14
+        },
+        "regular": {
+            "samples": 1920,
+            "correct_top1": 232,
+            "incorrect_top1": 1688,
+            "top1_accuracy_percent": 12.08
+        },
+        "uncommon": {
+            "samples": 289,
+            "correct_top1": 7,
+            "incorrect_top1": 282,
+            "top1_accuracy_percent": 2.42
+        },
+        "rare": {
+            "samples": 179,
+            "correct_top1": 2,
+            "incorrect_top1": 177,
+            "top1_accuracy_percent": 1.12
+        }
+    },
+    "time_control_analysis": {
+        "600+0": {
+            "samples": 2404,
+            "correct_top1": 820,
+            "incorrect_top1": 1584,
+            "top1_accuracy_percent": 34.11
+        },
+        "300+0": {
+            "samples": 1927,
+            "correct_top1": 666,
+            "incorrect_top1": 1261,
+            "top1_accuracy_percent": 34.56
+        },
+        "1800+0": {
+            "samples": 2342,
+            "correct_top1": 799,
+            "incorrect_top1": 1543,
+            "top1_accuracy_percent": 34.12
+        },
+        "2 days per move": {
+            "samples": 1,
+            "correct_top1": 1,
+            "incorrect_top1": 0,
+            "top1_accuracy_percent": 100.0
+        },
+        "1200+0": {
+            "samples": 35,
+            "correct_top1": 9,
+            "incorrect_top1": 26,
+            "top1_accuracy_percent": 25.71
+        },
+        "180+2": {
+            "samples": 11,
+            "correct_top1": 8,
+            "incorrect_top1": 3,
+            "top1_accuracy_percent": 72.73
+        },
+        "300+3": {
+            "samples": 91,
+            "correct_top1": 30,
+            "incorrect_top1": 61,
+            "top1_accuracy_percent": 32.97
+        },
+        "1200+10": {
+            "samples": 116,
+            "correct_top1": 39,
+            "incorrect_top1": 77,
+            "top1_accuracy_percent": 33.62
+        },
+        "180+0": {
+            "samples": 82,
+            "correct_top1": 26,
+            "incorrect_top1": 56,
+            "top1_accuracy_percent": 31.71
+        },
+        "900+10": {
+            "samples": 9,
+            "correct_top1": 6,
+            "incorrect_top1": 3,
+            "top1_accuracy_percent": 66.67
+        },
+        "1800+20": {
+            "samples": 32,
+            "correct_top1": 8,
+            "incorrect_top1": 24,
+            "top1_accuracy_percent": 25.0
+        }
+    },
+    "notes": [
+        "Only the original CNN checkpoint is analyzed.",
+        "Only legal model moves are considered.",
+        "Errors CSV contains positions where Top-1 was incorrect.",
+        "Top-3 and Top-5 indicate whether the actual move appeared among those predictions.",
+        "Chess phase uses a simple heuristic based on move number and remaining non-king pieces.",
+        "This is validation analysis, not independent test-set evaluation."
+    ]
+}

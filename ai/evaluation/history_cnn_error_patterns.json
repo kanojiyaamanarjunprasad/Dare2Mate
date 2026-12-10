@@ -1,0 +1,837 @@
+{
+    "project": "Dare2Mate",
+    "analysis": "Detailed History CNN error patterns",
+    "checkpoint": "ai\\training\\checkpoints\\best_model_history.pth",
+    "dataset": {
+        "validation_positions": 7057,
+        "unique_games": 243,
+        "training_move_classes": 1776
+    },
+    "overall": {
+        "positions": 7057,
+        "top1_correct": 2454,
+        "top3_correct": 3772,
+        "top5_correct": 4371,
+        "unseen_targets": 7,
+        "top1_accuracy_percent": 34.77,
+        "top3_accuracy_percent": 53.45,
+        "top5_accuracy_percent": 61.94
+    },
+    "accuracy_by_color": {
+        "white": {
+            "positions": 3708,
+            "top1_correct": 1306,
+            "top3_correct": 2027,
+            "top5_correct": 2336,
+            "unseen_targets": 3,
+            "top1_accuracy_percent": 35.22,
+            "top3_accuracy_percent": 54.67,
+            "top5_accuracy_percent": 63.0
+        },
+        "black": {
+            "positions": 3349,
+            "top1_correct": 1148,
+            "top3_correct": 1745,
+            "top5_correct": 2035,
+            "unseen_targets": 4,
+            "top1_accuracy_percent": 34.28,
+            "top3_accuracy_percent": 52.11,
+            "top5_accuracy_percent": 60.76
+        }
+    },
+    "accuracy_by_piece": {
+        "pawn": {
+            "positions": 1849,
+            "top1_correct": 921,
+            "top3_correct": 1207,
+            "top5_correct": 1353,
+            "unseen_targets": 2,
+            "top1_accuracy_percent": 49.81,
+            "top3_accuracy_percent": 65.28,
+            "top5_accuracy_percent": 73.17
+        },
+        "queen": {
+            "positions": 1570,
+            "top1_correct": 492,
+            "top3_correct": 698,
+            "top5_correct": 812,
+            "unseen_targets": 1,
+            "top1_accuracy_percent": 31.34,
+            "top3_accuracy_percent": 44.46,
+            "top5_accuracy_percent": 51.72
+        },
+        "knight": {
+            "positions": 1164,
+            "top1_correct": 321,
+            "top3_correct": 623,
+            "top5_correct": 724,
+            "unseen_targets": 2,
+            "top1_accuracy_percent": 27.58,
+            "top3_accuracy_percent": 53.52,
+            "top5_accuracy_percent": 62.2
+        },
+        "bishop": {
+            "positions": 915,
+            "top1_correct": 276,
+            "top3_correct": 431,
+            "top5_correct": 531,
+            "unseen_targets": 1,
+            "top1_accuracy_percent": 30.16,
+            "top3_accuracy_percent": 47.1,
+            "top5_accuracy_percent": 58.03
+        },
+        "king": {
+            "positions": 820,
+            "top1_correct": 387,
+            "top3_correct": 661,
+            "top5_correct": 733,
+            "unseen_targets": 0,
+            "top1_accuracy_percent": 47.2,
+            "top3_accuracy_percent": 80.61,
+            "top5_accuracy_percent": 89.39
+        },
+        "rook": {
+            "positions": 739,
+            "top1_correct": 57,
+            "top3_correct": 152,
+            "top5_correct": 218,
+            "unseen_targets": 1,
+            "top1_accuracy_percent": 7.71,
+            "top3_accuracy_percent": 20.57,
+            "top5_accuracy_percent": 29.5
+        }
+    },
+    "accuracy_by_game_phase": {
+        "opening": {
+            "positions": 5490,
+            "top1_correct": 2124,
+            "top3_correct": 3110,
+            "top5_correct": 3555,
+            "unseen_targets": 5,
+            "top1_accuracy_percent": 38.69,
+            "top3_accuracy_percent": 56.65,
+            "top5_accuracy_percent": 64.75
+        },
+        "middlegame": {
+            "positions": 1118,
+            "top1_correct": 205,
+            "top3_correct": 403,
+            "top5_correct": 506,
+            "unseen_targets": 1,
+            "top1_accuracy_percent": 18.34,
+            "top3_accuracy_percent": 36.05,
+            "top5_accuracy_percent": 45.26
+        },
+        "endgame": {
+            "positions": 449,
+            "top1_correct": 125,
+            "top3_correct": 259,
+            "top5_correct": 310,
+            "unseen_targets": 1,
+            "top1_accuracy_percent": 27.84,
+            "top3_accuracy_percent": 57.68,
+            "top5_accuracy_percent": 69.04
+        }
+    },
+    "accuracy_by_move_frequency": {
+        "very_frequent": {
+            "positions": 3610,
+            "top1_correct": 1904,
+            "top3_correct": 2640,
+            "top5_correct": 2923,
+            "unseen_targets": 0,
+            "top1_accuracy_percent": 52.74,
+            "top3_accuracy_percent": 73.13,
+            "top5_accuracy_percent": 80.97
+        },
+        "frequent": {
+            "positions": 1052,
+            "top1_correct": 251,
+            "top3_correct": 492,
+            "top5_correct": 599,
+            "unseen_targets": 0,
+            "top1_accuracy_percent": 23.86,
+            "top3_accuracy_percent": 46.77,
+            "top5_accuracy_percent": 56.94
+        },
+        "regular": {
+            "positions": 1920,
+            "top1_correct": 289,
+            "top3_correct": 617,
+            "top5_correct": 814,
+            "unseen_targets": 0,
+            "top1_accuracy_percent": 15.05,
+            "top3_accuracy_percent": 32.14,
+            "top5_accuracy_percent": 42.4
+        },
+        "uncommon": {
+            "positions": 289,
+            "top1_correct": 8,
+            "top3_correct": 19,
+            "top5_correct": 29,
+            "unseen_targets": 0,
+            "top1_accuracy_percent": 2.77,
+            "top3_accuracy_percent": 6.57,
+            "top5_accuracy_percent": 10.03
+        },
+        "rare": {
+            "positions": 186,
+            "top1_correct": 2,
+            "top3_correct": 4,
+            "top5_correct": 6,
+            "unseen_targets": 7,
+            "top1_accuracy_percent": 1.08,
+            "top3_accuracy_percent": 2.15,
+            "top5_accuracy_percent": 3.23
+        }
+    },
+    "piece_type_by_move_frequency": {
+        "pawn": {
+            "very_frequent": {
+                "positions": 1449,
+                "top1_correct": 824,
+                "top3_correct": 1047,
+                "top5_correct": 1153,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 56.87,
+                "top3_accuracy_percent": 72.26,
+                "top5_accuracy_percent": 79.57
+            },
+            "frequent": {
+                "positions": 276,
+                "top1_correct": 71,
+                "top3_correct": 114,
+                "top5_correct": 142,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 25.72,
+                "top3_accuracy_percent": 41.3,
+                "top5_accuracy_percent": 51.45
+            },
+            "regular": {
+                "positions": 118,
+                "top1_correct": 26,
+                "top3_correct": 45,
+                "top5_correct": 57,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 22.03,
+                "top3_accuracy_percent": 38.14,
+                "top5_accuracy_percent": 48.31
+            },
+            "rare": {
+                "positions": 5,
+                "top1_correct": 0,
+                "top3_correct": 0,
+                "top5_correct": 0,
+                "unseen_targets": 2,
+                "top1_accuracy_percent": 0.0,
+                "top3_accuracy_percent": 0.0,
+                "top5_accuracy_percent": 0.0
+            },
+            "uncommon": {
+                "positions": 1,
+                "top1_correct": 0,
+                "top3_correct": 1,
+                "top5_correct": 1,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 0.0,
+                "top3_accuracy_percent": 100.0,
+                "top5_accuracy_percent": 100.0
+            }
+        },
+        "queen": {
+            "very_frequent": {
+                "positions": 520,
+                "top1_correct": 361,
+                "top3_correct": 428,
+                "top5_correct": 456,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 69.42,
+                "top3_accuracy_percent": 82.31,
+                "top5_accuracy_percent": 87.69
+            },
+            "frequent": {
+                "positions": 197,
+                "top1_correct": 39,
+                "top3_correct": 89,
+                "top5_correct": 114,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 19.8,
+                "top3_accuracy_percent": 45.18,
+                "top5_accuracy_percent": 57.87
+            },
+            "regular": {
+                "positions": 678,
+                "top1_correct": 89,
+                "top3_correct": 176,
+                "top5_correct": 232,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 13.13,
+                "top3_accuracy_percent": 25.96,
+                "top5_accuracy_percent": 34.22
+            },
+            "uncommon": {
+                "positions": 105,
+                "top1_correct": 2,
+                "top3_correct": 3,
+                "top5_correct": 8,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 1.9,
+                "top3_accuracy_percent": 2.86,
+                "top5_accuracy_percent": 7.62
+            },
+            "rare": {
+                "positions": 70,
+                "top1_correct": 1,
+                "top3_correct": 2,
+                "top5_correct": 2,
+                "unseen_targets": 1,
+                "top1_accuracy_percent": 1.43,
+                "top3_accuracy_percent": 2.86,
+                "top5_accuracy_percent": 2.86
+            }
+        },
+        "knight": {
+            "very_frequent": {
+                "positions": 658,
+                "top1_correct": 274,
+                "top3_correct": 495,
+                "top5_correct": 538,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 41.64,
+                "top3_accuracy_percent": 75.23,
+                "top5_accuracy_percent": 81.76
+            },
+            "frequent": {
+                "positions": 117,
+                "top1_correct": 18,
+                "top3_correct": 46,
+                "top5_correct": 57,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 15.38,
+                "top3_accuracy_percent": 39.32,
+                "top5_accuracy_percent": 48.72
+            },
+            "regular": {
+                "positions": 287,
+                "top1_correct": 24,
+                "top3_correct": 72,
+                "top5_correct": 114,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 8.36,
+                "top3_accuracy_percent": 25.09,
+                "top5_accuracy_percent": 39.72
+            },
+            "uncommon": {
+                "positions": 70,
+                "top1_correct": 5,
+                "top3_correct": 10,
+                "top5_correct": 14,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 7.14,
+                "top3_accuracy_percent": 14.29,
+                "top5_accuracy_percent": 20.0
+            },
+            "rare": {
+                "positions": 32,
+                "top1_correct": 0,
+                "top3_correct": 0,
+                "top5_correct": 1,
+                "unseen_targets": 2,
+                "top1_accuracy_percent": 0.0,
+                "top3_accuracy_percent": 0.0,
+                "top5_accuracy_percent": 3.12
+            }
+        },
+        "bishop": {
+            "very_frequent": {
+                "positions": 473,
+                "top1_correct": 232,
+                "top3_correct": 329,
+                "top5_correct": 380,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 49.05,
+                "top3_accuracy_percent": 69.56,
+                "top5_accuracy_percent": 80.34
+            },
+            "regular": {
+                "positions": 213,
+                "top1_correct": 18,
+                "top3_correct": 42,
+                "top5_correct": 68,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 8.45,
+                "top3_accuracy_percent": 19.72,
+                "top5_accuracy_percent": 31.92
+            },
+            "frequent": {
+                "positions": 187,
+                "top1_correct": 26,
+                "top3_correct": 60,
+                "top5_correct": 82,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 13.9,
+                "top3_accuracy_percent": 32.09,
+                "top5_accuracy_percent": 43.85
+            },
+            "rare": {
+                "positions": 16,
+                "top1_correct": 0,
+                "top3_correct": 0,
+                "top5_correct": 1,
+                "unseen_targets": 1,
+                "top1_accuracy_percent": 0.0,
+                "top3_accuracy_percent": 0.0,
+                "top5_accuracy_percent": 6.25
+            },
+            "uncommon": {
+                "positions": 26,
+                "top1_correct": 0,
+                "top3_correct": 0,
+                "top5_correct": 0,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 0.0,
+                "top3_accuracy_percent": 0.0,
+                "top5_accuracy_percent": 0.0
+            }
+        },
+        "king": {
+            "very_frequent": {
+                "positions": 332,
+                "top1_correct": 184,
+                "top3_correct": 271,
+                "top5_correct": 303,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 55.42,
+                "top3_accuracy_percent": 81.63,
+                "top5_accuracy_percent": 91.27
+            },
+            "frequent": {
+                "positions": 187,
+                "top1_correct": 86,
+                "top3_correct": 154,
+                "top5_correct": 160,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 45.99,
+                "top3_accuracy_percent": 82.35,
+                "top5_accuracy_percent": 85.56
+            },
+            "regular": {
+                "positions": 301,
+                "top1_correct": 117,
+                "top3_correct": 236,
+                "top5_correct": 270,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 38.87,
+                "top3_accuracy_percent": 78.41,
+                "top5_accuracy_percent": 89.7
+            }
+        },
+        "rook": {
+            "regular": {
+                "positions": 323,
+                "top1_correct": 15,
+                "top3_correct": 46,
+                "top5_correct": 73,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 4.64,
+                "top3_accuracy_percent": 14.24,
+                "top5_accuracy_percent": 22.6
+            },
+            "very_frequent": {
+                "positions": 178,
+                "top1_correct": 29,
+                "top3_correct": 70,
+                "top5_correct": 93,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 16.29,
+                "top3_accuracy_percent": 39.33,
+                "top5_accuracy_percent": 52.25
+            },
+            "rare": {
+                "positions": 63,
+                "top1_correct": 1,
+                "top3_correct": 2,
+                "top5_correct": 2,
+                "unseen_targets": 1,
+                "top1_accuracy_percent": 1.59,
+                "top3_accuracy_percent": 3.17,
+                "top5_accuracy_percent": 3.17
+            },
+            "uncommon": {
+                "positions": 87,
+                "top1_correct": 1,
+                "top3_correct": 5,
+                "top5_correct": 6,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 1.15,
+                "top3_accuracy_percent": 5.75,
+                "top5_accuracy_percent": 6.9
+            },
+            "frequent": {
+                "positions": 88,
+                "top1_correct": 11,
+                "top3_correct": 29,
+                "top5_correct": 44,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 12.5,
+                "top3_accuracy_percent": 32.95,
+                "top5_accuracy_percent": 50.0
+            }
+        }
+    },
+    "game_phase_by_move_frequency": {
+        "opening": {
+            "very_frequent": {
+                "positions": 3258,
+                "top1_correct": 1808,
+                "top3_correct": 2455,
+                "top5_correct": 2696,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 55.49,
+                "top3_accuracy_percent": 75.35,
+                "top5_accuracy_percent": 82.75
+            },
+            "frequent": {
+                "positions": 742,
+                "top1_correct": 162,
+                "top3_correct": 320,
+                "top5_correct": 400,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 21.83,
+                "top3_accuracy_percent": 43.13,
+                "top5_accuracy_percent": 53.91
+            },
+            "regular": {
+                "positions": 1214,
+                "top1_correct": 151,
+                "top3_correct": 325,
+                "top5_correct": 445,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 12.44,
+                "top3_accuracy_percent": 26.77,
+                "top5_accuracy_percent": 36.66
+            },
+            "uncommon": {
+                "positions": 176,
+                "top1_correct": 3,
+                "top3_correct": 8,
+                "top5_correct": 12,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 1.7,
+                "top3_accuracy_percent": 4.55,
+                "top5_accuracy_percent": 6.82
+            },
+            "rare": {
+                "positions": 100,
+                "top1_correct": 0,
+                "top3_correct": 2,
+                "top5_correct": 2,
+                "unseen_targets": 5,
+                "top1_accuracy_percent": 0.0,
+                "top3_accuracy_percent": 2.0,
+                "top5_accuracy_percent": 2.0
+            }
+        },
+        "middlegame": {
+            "very_frequent": {
+                "positions": 265,
+                "top1_correct": 79,
+                "top3_correct": 136,
+                "top5_correct": 166,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 29.81,
+                "top3_accuracy_percent": 51.32,
+                "top5_accuracy_percent": 62.64
+            },
+            "regular": {
+                "positions": 496,
+                "top1_correct": 67,
+                "top3_correct": 160,
+                "top5_correct": 208,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 13.51,
+                "top3_accuracy_percent": 32.26,
+                "top5_accuracy_percent": 41.94
+            },
+            "frequent": {
+                "positions": 198,
+                "top1_correct": 52,
+                "top3_correct": 98,
+                "top5_correct": 115,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 26.26,
+                "top3_accuracy_percent": 49.49,
+                "top5_accuracy_percent": 58.08
+            },
+            "rare": {
+                "positions": 67,
+                "top1_correct": 2,
+                "top3_correct": 2,
+                "top5_correct": 4,
+                "unseen_targets": 1,
+                "top1_accuracy_percent": 2.99,
+                "top3_accuracy_percent": 2.99,
+                "top5_accuracy_percent": 5.97
+            },
+            "uncommon": {
+                "positions": 92,
+                "top1_correct": 5,
+                "top3_correct": 7,
+                "top5_correct": 13,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 5.43,
+                "top3_accuracy_percent": 7.61,
+                "top5_accuracy_percent": 14.13
+            }
+        },
+        "endgame": {
+            "frequent": {
+                "positions": 112,
+                "top1_correct": 37,
+                "top3_correct": 74,
+                "top5_correct": 84,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 33.04,
+                "top3_accuracy_percent": 66.07,
+                "top5_accuracy_percent": 75.0
+            },
+            "uncommon": {
+                "positions": 21,
+                "top1_correct": 0,
+                "top3_correct": 4,
+                "top5_correct": 4,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 0.0,
+                "top3_accuracy_percent": 19.05,
+                "top5_accuracy_percent": 19.05
+            },
+            "regular": {
+                "positions": 210,
+                "top1_correct": 71,
+                "top3_correct": 132,
+                "top5_correct": 161,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 33.81,
+                "top3_accuracy_percent": 62.86,
+                "top5_accuracy_percent": 76.67
+            },
+            "very_frequent": {
+                "positions": 87,
+                "top1_correct": 17,
+                "top3_correct": 49,
+                "top5_correct": 61,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 19.54,
+                "top3_accuracy_percent": 56.32,
+                "top5_accuracy_percent": 70.11
+            },
+            "rare": {
+                "positions": 19,
+                "top1_correct": 0,
+                "top3_correct": 0,
+                "top5_correct": 0,
+                "unseen_targets": 1,
+                "top1_accuracy_percent": 0.0,
+                "top3_accuracy_percent": 0.0,
+                "top5_accuracy_percent": 0.0
+            }
+        }
+    },
+    "game_phase_by_piece_type": {
+        "opening": {
+            "pawn": {
+                "positions": 1576,
+                "top1_correct": 866,
+                "top3_correct": 1112,
+                "top5_correct": 1221,
+                "unseen_targets": 2,
+                "top1_accuracy_percent": 54.95,
+                "top3_accuracy_percent": 70.56,
+                "top5_accuracy_percent": 77.47
+            },
+            "queen": {
+                "positions": 1399,
+                "top1_correct": 477,
+                "top3_correct": 655,
+                "top5_correct": 760,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 34.1,
+                "top3_accuracy_percent": 46.82,
+                "top5_accuracy_percent": 54.32
+            },
+            "knight": {
+                "positions": 1032,
+                "top1_correct": 296,
+                "top3_correct": 580,
+                "top5_correct": 668,
+                "unseen_targets": 2,
+                "top1_accuracy_percent": 28.68,
+                "top3_accuracy_percent": 56.2,
+                "top5_accuracy_percent": 64.73
+            },
+            "bishop": {
+                "positions": 803,
+                "top1_correct": 266,
+                "top3_correct": 409,
+                "top5_correct": 496,
+                "unseen_targets": 1,
+                "top1_accuracy_percent": 33.13,
+                "top3_accuracy_percent": 50.93,
+                "top5_accuracy_percent": 61.77
+            },
+            "king": {
+                "positions": 350,
+                "top1_correct": 191,
+                "top3_correct": 283,
+                "top5_correct": 312,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 54.57,
+                "top3_accuracy_percent": 80.86,
+                "top5_accuracy_percent": 89.14
+            },
+            "rook": {
+                "positions": 330,
+                "top1_correct": 28,
+                "top3_correct": 71,
+                "top5_correct": 98,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 8.48,
+                "top3_accuracy_percent": 21.52,
+                "top5_accuracy_percent": 29.7
+            }
+        },
+        "middlegame": {
+            "king": {
+                "positions": 218,
+                "top1_correct": 101,
+                "top3_correct": 181,
+                "top5_correct": 198,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 46.33,
+                "top3_accuracy_percent": 83.03,
+                "top5_accuracy_percent": 90.83
+            },
+            "rook": {
+                "positions": 318,
+                "top1_correct": 21,
+                "top3_correct": 62,
+                "top5_correct": 89,
+                "unseen_targets": 1,
+                "top1_accuracy_percent": 6.6,
+                "top3_accuracy_percent": 19.5,
+                "top5_accuracy_percent": 27.99
+            },
+            "pawn": {
+                "positions": 184,
+                "top1_correct": 37,
+                "top3_correct": 57,
+                "top5_correct": 81,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 20.11,
+                "top3_accuracy_percent": 30.98,
+                "top5_accuracy_percent": 44.02
+            },
+            "bishop": {
+                "positions": 106,
+                "top1_correct": 9,
+                "top3_correct": 21,
+                "top5_correct": 34,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 8.49,
+                "top3_accuracy_percent": 19.81,
+                "top5_accuracy_percent": 32.08
+            },
+            "queen": {
+                "positions": 164,
+                "top1_correct": 14,
+                "top3_correct": 41,
+                "top5_correct": 50,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 8.54,
+                "top3_accuracy_percent": 25.0,
+                "top5_accuracy_percent": 30.49
+            },
+            "knight": {
+                "positions": 128,
+                "top1_correct": 23,
+                "top3_correct": 41,
+                "top5_correct": 54,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 17.97,
+                "top3_accuracy_percent": 32.03,
+                "top5_accuracy_percent": 42.19
+            }
+        },
+        "endgame": {
+            "rook": {
+                "positions": 91,
+                "top1_correct": 8,
+                "top3_correct": 19,
+                "top5_correct": 31,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 8.79,
+                "top3_accuracy_percent": 20.88,
+                "top5_accuracy_percent": 34.07
+            },
+            "king": {
+                "positions": 252,
+                "top1_correct": 95,
+                "top3_correct": 197,
+                "top5_correct": 223,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 37.7,
+                "top3_accuracy_percent": 78.17,
+                "top5_accuracy_percent": 88.49
+            },
+            "pawn": {
+                "positions": 89,
+                "top1_correct": 18,
+                "top3_correct": 38,
+                "top5_correct": 51,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 20.22,
+                "top3_accuracy_percent": 42.7,
+                "top5_accuracy_percent": 57.3
+            },
+            "queen": {
+                "positions": 7,
+                "top1_correct": 1,
+                "top3_correct": 2,
+                "top5_correct": 2,
+                "unseen_targets": 1,
+                "top1_accuracy_percent": 14.29,
+                "top3_accuracy_percent": 28.57,
+                "top5_accuracy_percent": 28.57
+            },
+            "knight": {
+                "positions": 4,
+                "top1_correct": 2,
+                "top3_correct": 2,
+                "top5_correct": 2,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 50.0,
+                "top3_accuracy_percent": 50.0,
+                "top5_accuracy_percent": 50.0
+            },
+            "bishop": {
+                "positions": 6,
+                "top1_correct": 1,
+                "top3_correct": 1,
+                "top5_correct": 1,
+                "unseen_targets": 0,
+                "top1_accuracy_percent": 16.67,
+                "top3_accuracy_percent": 16.67,
+                "top5_accuracy_percent": 16.67
+            }
+        }
+    },
+    "notes": [
+        "Only the validation dataset was used.",
+        "Training move counts were used to classify move frequency.",
+        "Only legal moves were considered for prediction ranking.",
+        "Unseen target moves count as incorrect.",
+        "No Stockfish predictions or labels were used.",
+        "Game phases use approximate material-based grouping.",
+        "No model training or checkpoint modification was performed."
+    ]
+}

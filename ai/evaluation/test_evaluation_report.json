@@ -1,0 +1,13 @@
+{
+    "project": "Dare2Mate",
+    "evaluation_date": "2026-12-06T18:20:40.194410",
+    "checkpoint_epoch": 9,
+    "best_validation_loss": 3.834421728046228,
+    "test_loss": 4.01788165705579,
+    "top1_accuracy": 26.909458775923117,
+    "top5_accuracy": 47.44562468386444,
+    "total_samples": 3956,
+    "mapped_samples": 3954,
+    "unseen_samples": 2,
+    "coverage_percent": 99.94944388270982
+}

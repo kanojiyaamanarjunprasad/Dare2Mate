@@ -1,0 +1,72 @@
+{
+    "project": "Dare2Mate",
+    "evaluation_type": "Validation-only legal move comparison",
+    "device": "cpu",
+    "models": {
+        "original_cnn": {
+            "model": "Original CNN",
+            "total_positions": 7057,
+            "invalid_positions": 0,
+            "represented_targets": 7050,
+            "unseen_targets": 7,
+            "target_coverage_percent": 99.90080770865806,
+            "legal_position_coverage_percent": 99.98582967266543,
+            "average_legal_move_coverage_percent": 99.84386394659586,
+            "top_k_accuracy_percent": {
+                "top_1": 34.17882953096216,
+                "top_3": 52.47272211988096,
+                "top_5": 60.33725379056256
+            },
+            "top_k_on_represented_targets_percent": {
+                "top_1": 34.21276595744681,
+                "top_3": 52.52482269503545,
+                "top_5": 60.39716312056738
+            }
+        },
+        "history_cnn": {
+            "model": "History CNN",
+            "total_positions": 7057,
+            "invalid_positions": 0,
+            "represented_targets": 7050,
+            "unseen_targets": 7,
+            "target_coverage_percent": 99.90080770865806,
+            "legal_position_coverage_percent": 99.98582967266543,
+            "average_legal_move_coverage_percent": 99.84386394659586,
+            "top_k_accuracy_percent": {
+                "top_1": 34.77398327901374,
+                "top_3": 53.45047470596571,
+                "top_5": 61.938500779368
+            },
+            "top_k_on_represented_targets_percent": {
+                "top_1": 34.808510638297875,
+                "top_3": 53.50354609929078,
+                "top_5": 62.0
+            }
+        }
+    },
+    "comparison": {
+        "top_1": {
+            "original_cnn_percent": 34.17882953096216,
+            "history_cnn_percent": 34.77398327901374,
+            "difference_percentage_points": 0.5951537480515796
+        },
+        "top_3": {
+            "original_cnn_percent": 52.47272211988096,
+            "history_cnn_percent": 53.45047470596571,
+            "difference_percentage_points": 0.9777525860847476
+        },
+        "top_5": {
+            "original_cnn_percent": 60.33725379056256,
+            "history_cnn_percent": 61.938500779368,
+            "difference_percentage_points": 1.6012469888054355
+        }
+    },
+    "important_notes": [
+        "Only validation data was loaded and evaluated.",
+        "Test data was not loaded.",
+        "Feature-file labels were verified as original move IDs.",
+        "Model predictions were filtered using legal chess moves.",
+        "Unseen target moves count as incorrect in overall Top-K accuracy.",
+        "No Stockfish predictions or labels were used."
+    ]
+}

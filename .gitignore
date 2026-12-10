@@ -1,0 +1,19 @@
+﻿.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+.env.*
+db.sqlite3
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Archive files
+*.zip
+
+# Temporary files
+*.tmp
+*.log

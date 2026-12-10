@@ -1,0 +1,47 @@
+﻿{
+    "project":  "Dare2Mate",
+    "selected_candidate":  "History CNN - Experiment 1 Recovery",
+    "backup_model":  "Original History CNN",
+    "models":  [
+                   {
+                       "best_epoch":  8,
+                       "validation_top1":  34.77,
+                       "validation_top5":  61.94,
+                       "validation_loss":  3.6314753292300175,
+                       "diagnostic_test_top5":  59.13,
+                       "name":  "Original History CNN",
+                       "validation_top3":  53.45,
+                       "checkpoint":  "ai/training/checkpoints/best_model_history.pth",
+                       "diagnostic_test_top3":  51.21,
+                       "diagnostic_test_top1":  32.33
+                   },
+                   {
+                       "best_epoch":  1,
+                       "validation_top1":  35.84,
+                       "validation_top5":  62.39,
+                       "validation_loss":  3.6699333600118651,
+                       "diagnostic_test_top5":  59.96,
+                       "name":  "Experiment 1 Recovery",
+                       "validation_top3":  54.16,
+                       "checkpoint":  "ai/training/checkpoints/best_model_history_finetune_exp1_recovery.pth",
+                       "diagnostic_test_top3":  51.87,
+                       "diagnostic_test_top1":  32.76
+                   }
+               ],
+    "test_dataset":  {
+                         "represented_targets":  3954,
+                         "target_coverage_percent":  99.95,
+                         "unseen_targets":  2,
+                         "total_positions":  3956
+                     },
+    "decision":  {
+                     "preferred_candidate":  "Experiment 1 Recovery",
+                     "active_prediction_checkpoint":  "best_model_history.pth"
+                 },
+    "limitations":  [
+                        "The existing test set was previously used for model comparisons.",
+                        "The test results are diagnostic, not an independent final benchmark.",
+                        "Recovery validation loss is higher than baseline validation loss."
+                    ]
+}
+

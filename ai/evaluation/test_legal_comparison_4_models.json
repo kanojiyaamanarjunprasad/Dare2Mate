@@ -1,0 +1,323 @@
+{
+    "project": "Dare2Mate",
+    "evaluation_date": "2026-12-07T18:43:43.193683",
+    "evaluation_dataset": "test",
+    "evaluation_method": "legal_move_filtered_top_k",
+    "test_samples": 3956,
+    "top_k_values": [
+        1,
+        3,
+        5
+    ],
+    "batch_size": 128,
+    "best_model_by_test_top_1": "history",
+    "frequency_group_definitions": {
+        "rare": {
+            "minimum_training_occurrences": 1,
+            "maximum_training_occurrences": 5
+        },
+        "uncommon": {
+            "minimum_training_occurrences": 6,
+            "maximum_training_occurrences": 10
+        },
+        "regular": {
+            "minimum_training_occurrences": 11,
+            "maximum_training_occurrences": 50
+        },
+        "frequent": {
+            "minimum_training_occurrences": 51,
+            "maximum_training_occurrences": 100
+        },
+        "very_frequent": {
+            "minimum_training_occurrences": 101,
+            "maximum_training_occurrences": null
+        }
+    },
+    "models": {
+        "original": {
+            "total_positions": 3956,
+            "invalid_positions": 0,
+            "represented_targets": 3954,
+            "unseen_targets": 2,
+            "target_coverage_percent": 99.95,
+            "legal_position_coverage_percent": 100.0,
+            "positions_without_legal_candidates": 0,
+            "total_legal_moves": 117992,
+            "represented_legal_moves": 117781,
+            "average_legal_move_coverage_percent": 99.82,
+            "invalid_targets": 0,
+            "frequency_analysis": {
+                "rare": {
+                    "samples": 113,
+                    "top_1_correct": 2,
+                    "top_1_accuracy_percent": 1.77,
+                    "top_3_correct": 2,
+                    "top_3_accuracy_percent": 1.77,
+                    "top_5_correct": 4,
+                    "top_5_accuracy_percent": 3.54
+                },
+                "uncommon": {
+                    "samples": 200,
+                    "top_1_correct": 6,
+                    "top_1_accuracy_percent": 3.0,
+                    "top_3_correct": 18,
+                    "top_3_accuracy_percent": 9.0,
+                    "top_5_correct": 22,
+                    "top_5_accuracy_percent": 11.0
+                },
+                "regular": {
+                    "samples": 1151,
+                    "top_1_correct": 166,
+                    "top_1_accuracy_percent": 14.42,
+                    "top_3_correct": 355,
+                    "top_3_accuracy_percent": 30.84,
+                    "top_5_correct": 463,
+                    "top_5_accuracy_percent": 40.23
+                },
+                "frequent": {
+                    "samples": 614,
+                    "top_1_correct": 127,
+                    "top_1_accuracy_percent": 20.68,
+                    "top_3_correct": 278,
+                    "top_3_accuracy_percent": 45.28,
+                    "top_5_correct": 330,
+                    "top_5_accuracy_percent": 53.75
+                },
+                "very_frequent": {
+                    "samples": 1876,
+                    "top_1_correct": 961,
+                    "top_1_accuracy_percent": 51.23,
+                    "top_3_correct": 1343,
+                    "top_3_accuracy_percent": 71.59,
+                    "top_5_correct": 1461,
+                    "top_5_accuracy_percent": 77.88
+                }
+            },
+            "top_1_correct": 1262,
+            "top_1_accuracy_percent": 31.9,
+            "top_1_accuracy_on_represented_targets_percent": 31.92,
+            "top_3_correct": 1996,
+            "top_3_accuracy_percent": 50.46,
+            "top_3_accuracy_on_represented_targets_percent": 50.48,
+            "top_5_correct": 2280,
+            "top_5_accuracy_percent": 57.63,
+            "top_5_accuracy_on_represented_targets_percent": 57.66,
+            "checkpoint_epoch": 9,
+            "best_validation_loss": 3.834421728046228
+        },
+        "balanced": {
+            "total_positions": 3956,
+            "invalid_positions": 0,
+            "represented_targets": 3954,
+            "unseen_targets": 2,
+            "target_coverage_percent": 99.95,
+            "legal_position_coverage_percent": 100.0,
+            "positions_without_legal_candidates": 0,
+            "total_legal_moves": 117992,
+            "represented_legal_moves": 117781,
+            "average_legal_move_coverage_percent": 99.82,
+            "invalid_targets": 0,
+            "frequency_analysis": {
+                "rare": {
+                    "samples": 113,
+                    "top_1_correct": 4,
+                    "top_1_accuracy_percent": 3.54,
+                    "top_3_correct": 6,
+                    "top_3_accuracy_percent": 5.31,
+                    "top_5_correct": 9,
+                    "top_5_accuracy_percent": 7.96
+                },
+                "uncommon": {
+                    "samples": 200,
+                    "top_1_correct": 12,
+                    "top_1_accuracy_percent": 6.0,
+                    "top_3_correct": 31,
+                    "top_3_accuracy_percent": 15.5,
+                    "top_5_correct": 38,
+                    "top_5_accuracy_percent": 19.0
+                },
+                "regular": {
+                    "samples": 1151,
+                    "top_1_correct": 194,
+                    "top_1_accuracy_percent": 16.85,
+                    "top_3_correct": 378,
+                    "top_3_accuracy_percent": 32.84,
+                    "top_5_correct": 485,
+                    "top_5_accuracy_percent": 42.14
+                },
+                "frequent": {
+                    "samples": 614,
+                    "top_1_correct": 88,
+                    "top_1_accuracy_percent": 14.33,
+                    "top_3_correct": 205,
+                    "top_3_accuracy_percent": 33.39,
+                    "top_5_correct": 261,
+                    "top_5_accuracy_percent": 42.51
+                },
+                "very_frequent": {
+                    "samples": 1876,
+                    "top_1_correct": 618,
+                    "top_1_accuracy_percent": 32.94,
+                    "top_3_correct": 988,
+                    "top_3_accuracy_percent": 52.67,
+                    "top_5_correct": 1147,
+                    "top_5_accuracy_percent": 61.14
+                }
+            },
+            "top_1_correct": 916,
+            "top_1_accuracy_percent": 23.15,
+            "top_1_accuracy_on_represented_targets_percent": 23.17,
+            "top_3_correct": 1608,
+            "top_3_accuracy_percent": 40.65,
+            "top_3_accuracy_on_represented_targets_percent": 40.67,
+            "top_5_correct": 1940,
+            "top_5_accuracy_percent": 49.04,
+            "top_5_accuracy_on_represented_targets_percent": 49.06,
+            "checkpoint_epoch": 9,
+            "best_validation_loss": 4.3756318090317095
+        },
+        "wide_cnn": {
+            "total_positions": 3956,
+            "invalid_positions": 0,
+            "represented_targets": 3954,
+            "unseen_targets": 2,
+            "target_coverage_percent": 99.95,
+            "legal_position_coverage_percent": 100.0,
+            "positions_without_legal_candidates": 0,
+            "total_legal_moves": 117992,
+            "represented_legal_moves": 117781,
+            "average_legal_move_coverage_percent": 99.82,
+            "invalid_targets": 0,
+            "frequency_analysis": {
+                "rare": {
+                    "samples": 113,
+                    "top_1_correct": 2,
+                    "top_1_accuracy_percent": 1.77,
+                    "top_3_correct": 3,
+                    "top_3_accuracy_percent": 2.65,
+                    "top_5_correct": 4,
+                    "top_5_accuracy_percent": 3.54
+                },
+                "uncommon": {
+                    "samples": 200,
+                    "top_1_correct": 1,
+                    "top_1_accuracy_percent": 0.5,
+                    "top_3_correct": 12,
+                    "top_3_accuracy_percent": 6.0,
+                    "top_5_correct": 13,
+                    "top_5_accuracy_percent": 6.5
+                },
+                "regular": {
+                    "samples": 1151,
+                    "top_1_correct": 136,
+                    "top_1_accuracy_percent": 11.82,
+                    "top_3_correct": 328,
+                    "top_3_accuracy_percent": 28.5,
+                    "top_5_correct": 437,
+                    "top_5_accuracy_percent": 37.97
+                },
+                "frequent": {
+                    "samples": 614,
+                    "top_1_correct": 131,
+                    "top_1_accuracy_percent": 21.34,
+                    "top_3_correct": 249,
+                    "top_3_accuracy_percent": 40.55,
+                    "top_5_correct": 310,
+                    "top_5_accuracy_percent": 50.49
+                },
+                "very_frequent": {
+                    "samples": 1876,
+                    "top_1_correct": 941,
+                    "top_1_accuracy_percent": 50.16,
+                    "top_3_correct": 1323,
+                    "top_3_accuracy_percent": 70.52,
+                    "top_5_correct": 1456,
+                    "top_5_accuracy_percent": 77.61
+                }
+            },
+            "top_1_correct": 1211,
+            "top_1_accuracy_percent": 30.61,
+            "top_1_accuracy_on_represented_targets_percent": 30.63,
+            "top_3_correct": 1915,
+            "top_3_accuracy_percent": 48.41,
+            "top_3_accuracy_on_represented_targets_percent": 48.43,
+            "top_5_correct": 2220,
+            "top_5_accuracy_percent": 56.12,
+            "top_5_accuracy_on_represented_targets_percent": 56.15,
+            "checkpoint_epoch": 9,
+            "best_validation_loss": 4.054950906334194
+        },
+        "history": {
+            "total_positions": 3956,
+            "invalid_positions": 0,
+            "represented_targets": 3954,
+            "unseen_targets": 2,
+            "target_coverage_percent": 99.95,
+            "legal_position_coverage_percent": 100.0,
+            "positions_without_legal_candidates": 0,
+            "total_legal_moves": 117992,
+            "represented_legal_moves": 117781,
+            "average_legal_move_coverage_percent": 99.82,
+            "invalid_targets": 0,
+            "frequency_analysis": {
+                "rare": {
+                    "samples": 113,
+                    "top_1_correct": 3,
+                    "top_1_accuracy_percent": 2.65,
+                    "top_3_correct": 4,
+                    "top_3_accuracy_percent": 3.54,
+                    "top_5_correct": 8,
+                    "top_5_accuracy_percent": 7.08
+                },
+                "uncommon": {
+                    "samples": 200,
+                    "top_1_correct": 2,
+                    "top_1_accuracy_percent": 1.0,
+                    "top_3_correct": 15,
+                    "top_3_accuracy_percent": 7.5,
+                    "top_5_correct": 25,
+                    "top_5_accuracy_percent": 12.5
+                },
+                "regular": {
+                    "samples": 1151,
+                    "top_1_correct": 172,
+                    "top_1_accuracy_percent": 14.94,
+                    "top_3_correct": 392,
+                    "top_3_accuracy_percent": 34.06,
+                    "top_5_correct": 493,
+                    "top_5_accuracy_percent": 42.83
+                },
+                "frequent": {
+                    "samples": 614,
+                    "top_1_correct": 131,
+                    "top_1_accuracy_percent": 21.34,
+                    "top_3_correct": 265,
+                    "top_3_accuracy_percent": 43.16,
+                    "top_5_correct": 320,
+                    "top_5_accuracy_percent": 52.12
+                },
+                "very_frequent": {
+                    "samples": 1876,
+                    "top_1_correct": 971,
+                    "top_1_accuracy_percent": 51.76,
+                    "top_3_correct": 1350,
+                    "top_3_accuracy_percent": 71.96,
+                    "top_5_correct": 1493,
+                    "top_5_accuracy_percent": 79.58
+                }
+            },
+            "top_1_correct": 1279,
+            "top_1_accuracy_percent": 32.33,
+            "top_1_accuracy_on_represented_targets_percent": 32.35,
+            "top_3_correct": 2026,
+            "top_3_accuracy_percent": 51.21,
+            "top_3_accuracy_on_represented_targets_percent": 51.24,
+            "top_5_correct": 2339,
+            "top_5_accuracy_percent": 59.13,
+            "top_5_accuracy_on_represented_targets_percent": 59.16,
+            "checkpoint_epoch": 8,
+            "best_validation_loss": 3.6314753292300175
+        }
+    },
+    "interpretation_note": "The original CNN was evaluated on this test set previously. This report provides a comparative analysis of all four existing checkpoints. Test results must not be used for retraining or hyperparameter selection."
+}

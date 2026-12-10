@@ -1,0 +1,25 @@
+{
+    "total_incorrect_middlegame_predictions": 2806,
+    "successfully_analyzed": 2806,
+    "failed_positions": 0,
+    "positions_where_player_was_in_check": 225,
+    "color_distribution": {
+        "white": 1452,
+        "black": 1354
+    },
+    "actual_move_features": {
+        "is_quiet_move": 1891,
+        "is_capture": 633,
+        "is_check_evasion": 225,
+        "is_check": 384,
+        "is_castling": 17,
+        "is_promotion": 5
+    },
+    "predicted_move_features": {
+        "is_quiet_move": 2380,
+        "is_castling": 54,
+        "is_check_evasion": 225,
+        "is_check": 141,
+        "is_capture": 332
+    }
+}

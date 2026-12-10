@@ -1,0 +1,2211 @@
+{
+    "project": "Dare2Mate",
+    "analysis": "History CNN validation error analysis",
+    "checkpoint": "ai\\training\\checkpoints\\best_model_history_finetune_exp1_recovery.pth",
+    "device": "cpu",
+    "dataset": {
+        "total_positions": 3956,
+        "represented_targets": 3954,
+        "unseen_targets": 2,
+        "legal_positions": 3956,
+        "target_coverage_percent": 99.95
+    },
+    "overall_accuracy": {
+        "top_1_percent": 32.76,
+        "top_1_represented_percent": 32.78,
+        "top_3_percent": 51.87,
+        "top_5_percent": 59.96
+    },
+    "accuracy_by_color": {
+        "white": {
+            "total": 1925,
+            "correct": 631,
+            "accuracy_percent": 32.78
+        },
+        "black": {
+            "total": 2031,
+            "correct": 665,
+            "accuracy_percent": 32.74
+        }
+    },
+    "accuracy_by_move_frequency": {
+        "very_frequent": {
+            "total": 1876,
+            "correct": 986,
+            "accuracy_percent": 52.56
+        },
+        "frequent": {
+            "total": 614,
+            "correct": 131,
+            "accuracy_percent": 21.34
+        },
+        "regular": {
+            "total": 1151,
+            "correct": 174,
+            "accuracy_percent": 15.12
+        },
+        "rare": {
+            "total": 115,
+            "correct": 4,
+            "accuracy_percent": 3.48
+        },
+        "uncommon": {
+            "total": 200,
+            "correct": 1,
+            "accuracy_percent": 0.5
+        }
+    },
+    "accuracy_by_piece_type": {
+        "pawn": {
+            "total": 1025,
+            "correct": 492,
+            "accuracy_percent": 48.0
+        },
+        "queen": {
+            "total": 784,
+            "correct": 218,
+            "accuracy_percent": 27.81
+        },
+        "knight": {
+            "total": 674,
+            "correct": 160,
+            "accuracy_percent": 23.74
+        },
+        "bishop": {
+            "total": 510,
+            "correct": 154,
+            "accuracy_percent": 30.2
+        },
+        "rook": {
+            "total": 463,
+            "correct": 38,
+            "accuracy_percent": 8.21
+        },
+        "king": {
+            "total": 500,
+            "correct": 234,
+            "accuracy_percent": 46.8
+        }
+    },
+    "accuracy_by_game_phase": {
+        "opening": {
+            "total": 2825,
+            "correct": 1077,
+            "accuracy_percent": 38.12
+        },
+        "middlegame": {
+            "total": 788,
+            "correct": 134,
+            "accuracy_percent": 17.01
+        },
+        "endgame": {
+            "total": 343,
+            "correct": 85,
+            "accuracy_percent": 24.78
+        }
+    },
+    "wrong_prediction_examples": [
+        {
+            "row": 5,
+            "game_number": 6,
+            "move_number": 11,
+            "color": "white",
+            "phase": "opening",
+            "piece_type": "pawn",
+            "frequency_category": "very_frequent",
+            "actual_move": "c4d5",
+            "predicted_move": "b7c6",
+            "top_5_predictions": [
+                "b7c6",
+                "b7a8",
+                "c4d5",
+                "b1c3",
+                "b7a6"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 12,
+            "game_number": 42,
+            "move_number": 14,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "pawn",
+            "frequency_category": "very_frequent",
+            "actual_move": "d7d6",
+            "predicted_move": "d7d5",
+            "top_5_predictions": [
+                "d7d5",
+                "f8e7",
+                "f8b4",
+                "f8c5",
+                "e6e5"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 14,
+            "game_number": 42,
+            "move_number": 18,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "queen",
+            "frequency_category": "frequent",
+            "actual_move": "b6d8",
+            "predicted_move": "d6e5",
+            "top_5_predictions": [
+                "d6e5",
+                "c6e5",
+                "b6c7",
+                "f6g4",
+                "f6e4"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 15,
+            "game_number": 42,
+            "move_number": 20,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "queen",
+            "frequency_category": "regular",
+            "actual_move": "d8f6",
+            "predicted_move": "g7f6",
+            "top_5_predictions": [
+                "g7f6",
+                "g7g6",
+                "h8g8",
+                "d8f6",
+                "b7b5"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": true
+        },
+        {
+            "row": 16,
+            "game_number": 42,
+            "move_number": 22,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "bishop",
+            "frequency_category": "frequent",
+            "actual_move": "c8g4",
+            "predicted_move": "f6g6",
+            "top_5_predictions": [
+                "f6g6",
+                "f8e7",
+                "f6e5",
+                "g7g5",
+                "c6e5"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 17,
+            "game_number": 42,
+            "move_number": 24,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "knight",
+            "frequency_category": "very_frequent",
+            "actual_move": "c6e5",
+            "predicted_move": "g4f3",
+            "top_5_predictions": [
+                "g4f3",
+                "a8d8",
+                "c6e7",
+                "c6e5",
+                "g4h3"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": true
+        },
+        {
+            "row": 18,
+            "game_number": 42,
+            "move_number": 26,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "knight",
+            "frequency_category": "frequent",
+            "actual_move": "e5f3",
+            "predicted_move": "a8d8",
+            "top_5_predictions": [
+                "a8d8",
+                "g7g5",
+                "f8e7",
+                "g4f3",
+                "a8c8"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 20,
+            "game_number": 42,
+            "move_number": 30,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "rook",
+            "frequency_category": "very_frequent",
+            "actual_move": "a8b8",
+            "predicted_move": "f6g6",
+            "top_5_predictions": [
+                "f6g6",
+                "f6e6",
+                "f6e5",
+                "f6e7",
+                "a8d8"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 21,
+            "game_number": 42,
+            "move_number": 32,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "bishop",
+            "frequency_category": "very_frequent",
+            "actual_move": "f8e7",
+            "predicted_move": "f6f5",
+            "top_5_predictions": [
+                "f6f5",
+                "g7g5",
+                "h7h6",
+                "e8d8",
+                "f8e7"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": true
+        },
+        {
+            "row": 22,
+            "game_number": 42,
+            "move_number": 34,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "queen",
+            "frequency_category": "frequent",
+            "actual_move": "f6g6",
+            "predicted_move": "e8d8",
+            "top_5_predictions": [
+                "e8d8",
+                "h7h6",
+                "e8g8",
+                "g7g5",
+                "f6f5"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 23,
+            "game_number": 42,
+            "move_number": 36,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "pawn",
+            "frequency_category": "very_frequent",
+            "actual_move": "b7b6",
+            "predicted_move": "e8g8",
+            "top_5_predictions": [
+                "e8g8",
+                "f7f6",
+                "h7h6",
+                "h7h5",
+                "a7a6"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 24,
+            "game_number": 42,
+            "move_number": 38,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "rook",
+            "frequency_category": "regular",
+            "actual_move": "b8c8",
+            "predicted_move": "a7a6",
+            "top_5_predictions": [
+                "a7a6",
+                "f7f6",
+                "a7a5",
+                "e8g8",
+                "h7h6"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 25,
+            "game_number": 42,
+            "move_number": 40,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "rook",
+            "frequency_category": "regular",
+            "actual_move": "c8c7",
+            "predicted_move": "e8g8",
+            "top_5_predictions": [
+                "e8g8",
+                "e8f8",
+                "c8d8",
+                "f7f6",
+                "h7h6"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 26,
+            "game_number": 42,
+            "move_number": 42,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "pawn",
+            "frequency_category": "very_frequent",
+            "actual_move": "b6a5",
+            "predicted_move": "e8g8",
+            "top_5_predictions": [
+                "e8g8",
+                "b6b5",
+                "a7a6",
+                "b6a5",
+                "h7h6"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": true
+        },
+        {
+            "row": 27,
+            "game_number": 42,
+            "move_number": 44,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "king",
+            "frequency_category": "very_frequent",
+            "actual_move": "e8f8",
+            "predicted_move": "e8d8",
+            "top_5_predictions": [
+                "e8d8",
+                "e8f8",
+                "c7c6",
+                "c7d7"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 28,
+            "game_number": 42,
+            "move_number": 46,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "bishop",
+            "frequency_category": "regular",
+            "actual_move": "e7d8",
+            "predicted_move": "f7f6",
+            "top_5_predictions": [
+                "f7f6",
+                "g6g5",
+                "a7a6",
+                "g6f6",
+                "f8e8"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 29,
+            "game_number": 42,
+            "move_number": 48,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "pawn",
+            "frequency_category": "very_frequent",
+            "actual_move": "f7f5",
+            "predicted_move": "g6g5",
+            "top_5_predictions": [
+                "g6g5",
+                "g6f6",
+                "g6h5",
+                "g6h6",
+                "h7h5"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 30,
+            "game_number": 42,
+            "move_number": 50,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "queen",
+            "frequency_category": "frequent",
+            "actual_move": "g6g5",
+            "predicted_move": "g6f5",
+            "top_5_predictions": [
+                "g6f5",
+                "g6f7",
+                "g6h6",
+                "g6f6",
+                "g6g5"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": true
+        },
+        {
+            "row": 31,
+            "game_number": 42,
+            "move_number": 52,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "rook",
+            "frequency_category": "regular",
+            "actual_move": "c7f7",
+            "predicted_move": "g5g4",
+            "top_5_predictions": [
+                "g5g4",
+                "g5h5",
+                "g7g6",
+                "g5g6",
+                "g5f4"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 32,
+            "game_number": 42,
+            "move_number": 54,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "king",
+            "frequency_category": "frequent",
+            "actual_move": "f8g8",
+            "predicted_move": "d8e7",
+            "top_5_predictions": [
+                "d8e7",
+                "g5e7",
+                "f8g8",
+                "f7e7"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 36,
+            "game_number": 43,
+            "move_number": 5,
+            "color": "white",
+            "phase": "opening",
+            "piece_type": "knight",
+            "frequency_category": "very_frequent",
+            "actual_move": "g1f3",
+            "predicted_move": "d1b3",
+            "top_5_predictions": [
+                "d1b3",
+                "g1f3",
+                "d1f3",
+                "d2d4",
+                "f1c4"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 39,
+            "game_number": 43,
+            "move_number": 11,
+            "color": "white",
+            "phase": "opening",
+            "piece_type": "pawn",
+            "frequency_category": "very_frequent",
+            "actual_move": "d2d4",
+            "predicted_move": "e1g1",
+            "top_5_predictions": [
+                "e1g1",
+                "d2d4",
+                "c4b5",
+                "c4e6",
+                "c4d3"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 40,
+            "game_number": 43,
+            "move_number": 13,
+            "color": "white",
+            "phase": "opening",
+            "piece_type": "bishop",
+            "frequency_category": "very_frequent",
+            "actual_move": "c4b5",
+            "predicted_move": "c4e2",
+            "top_5_predictions": [
+                "c4e2",
+                "c4b5",
+                "e1g1",
+                "c4d3",
+                "c4d5"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 41,
+            "game_number": 43,
+            "move_number": 15,
+            "color": "white",
+            "phase": "opening",
+            "piece_type": "bishop",
+            "frequency_category": "regular",
+            "actual_move": "b5d3",
+            "predicted_move": "b5c6",
+            "top_5_predictions": [
+                "b5c6",
+                "b5e2",
+                "b5d3",
+                "b5a4",
+                "e1g1"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 42,
+            "game_number": 43,
+            "move_number": 17,
+            "color": "white",
+            "phase": "opening",
+            "piece_type": "bishop",
+            "frequency_category": "regular",
+            "actual_move": "d3e2",
+            "predicted_move": "b1d2",
+            "top_5_predictions": [
+                "b1d2",
+                "e1g1",
+                "f3e5",
+                "b3c2",
+                "f3g5"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 43,
+            "game_number": 43,
+            "move_number": 19,
+            "color": "white",
+            "phase": "opening",
+            "piece_type": "king",
+            "frequency_category": "frequent",
+            "actual_move": "e1f1",
+            "predicted_move": "e1g1",
+            "top_5_predictions": [
+                "e1g1",
+                "c3c4",
+                "f3e5",
+                "b1d2",
+                "b3c2"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 44,
+            "game_number": 43,
+            "move_number": 21,
+            "color": "white",
+            "phase": "opening",
+            "piece_type": "knight",
+            "frequency_category": "very_frequent",
+            "actual_move": "b1d2",
+            "predicted_move": "f3e5",
+            "top_5_predictions": [
+                "f3e5",
+                "c3c4",
+                "b1d2",
+                "f1e1",
+                "b3c2"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 47,
+            "game_number": 43,
+            "move_number": 27,
+            "color": "white",
+            "phase": "opening",
+            "piece_type": "pawn",
+            "frequency_category": "very_frequent",
+            "actual_move": "e3e4",
+            "predicted_move": "b3c2",
+            "top_5_predictions": [
+                "b3c2",
+                "b3d1",
+                "b3a4",
+                "b3b5",
+                "f3e5"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 48,
+            "game_number": 43,
+            "move_number": 29,
+            "color": "white",
+            "phase": "opening",
+            "piece_type": "knight",
+            "frequency_category": "very_frequent",
+            "actual_move": "f3e5",
+            "predicted_move": "d2e4",
+            "top_5_predictions": [
+                "d2e4",
+                "f3e5",
+                "e2d3",
+                "h2h3",
+                "f1e1"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 51,
+            "game_number": 43,
+            "move_number": 35,
+            "color": "white",
+            "phase": "opening",
+            "piece_type": "knight",
+            "frequency_category": "regular",
+            "actual_move": "c4e5",
+            "predicted_move": "b3c2",
+            "top_5_predictions": [
+                "b3c2",
+                "b3d1",
+                "b3a4",
+                "f2f3",
+                "f1e1"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 52,
+            "game_number": 43,
+            "move_number": 37,
+            "color": "white",
+            "phase": "opening",
+            "piece_type": "bishop",
+            "frequency_category": "frequent",
+            "actual_move": "c1f4",
+            "predicted_move": "e2f3",
+            "top_5_predictions": [
+                "e2f3",
+                "e5f3",
+                "e2g4",
+                "e5c6",
+                "e5d3"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 56,
+            "game_number": 50,
+            "move_number": 8,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "pawn",
+            "frequency_category": "very_frequent",
+            "actual_move": "c6c5",
+            "predicted_move": "b6b2",
+            "top_5_predictions": [
+                "b6b2",
+                "c6c5",
+                "g8f6",
+                "b6c7",
+                "b6a5"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 58,
+            "game_number": 50,
+            "move_number": 12,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "bishop",
+            "frequency_category": "very_frequent",
+            "actual_move": "f8c5",
+            "predicted_move": "b6b2",
+            "top_5_predictions": [
+                "b6b2",
+                "b8c6",
+                "f8c5",
+                "b6c7",
+                "g8f6"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 60,
+            "game_number": 50,
+            "move_number": 16,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "queen",
+            "frequency_category": "regular",
+            "actual_move": "c5b6",
+            "predicted_move": "c5b4",
+            "top_5_predictions": [
+                "c5b4",
+                "c5e7",
+                "c5e3",
+                "c5d6",
+                "c5b6"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": true
+        },
+        {
+            "row": 61,
+            "game_number": 50,
+            "move_number": 18,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "pawn",
+            "frequency_category": "very_frequent",
+            "actual_move": "d7d5",
+            "predicted_move": "b8c6",
+            "top_5_predictions": [
+                "b8c6",
+                "g8f6",
+                "f7f6",
+                "d7d5",
+                "d7d6"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": true
+        },
+        {
+            "row": 62,
+            "game_number": 50,
+            "move_number": 20,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "knight",
+            "frequency_category": "regular",
+            "actual_move": "g8e7",
+            "predicted_move": "b8c6",
+            "top_5_predictions": [
+                "b8c6",
+                "f7f6",
+                "d5d4",
+                "g8f6",
+                "h7h6"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 63,
+            "game_number": 50,
+            "move_number": 22,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "knight",
+            "frequency_category": "regular",
+            "actual_move": "e7c6",
+            "predicted_move": "b8c6",
+            "top_5_predictions": [
+                "b8c6",
+                "e8g8",
+                "b6c7",
+                "b6d4",
+                "b6b4"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 65,
+            "game_number": 50,
+            "move_number": 26,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "queen",
+            "frequency_category": "very_frequent",
+            "actual_move": "b6c7",
+            "predicted_move": "f7f6",
+            "top_5_predictions": [
+                "f7f6",
+                "b6c7",
+                "c6e5",
+                "c6b4",
+                "f8e8"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 66,
+            "game_number": 50,
+            "move_number": 28,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "knight",
+            "frequency_category": "very_frequent",
+            "actual_move": "c6e5",
+            "predicted_move": "f7f6",
+            "top_5_predictions": [
+                "f7f6",
+                "b8d7",
+                "b7b6",
+                "b8a6",
+                "c7b6"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 67,
+            "game_number": 50,
+            "move_number": 30,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "queen",
+            "frequency_category": "rare",
+            "actual_move": "c7c3",
+            "predicted_move": "e5g4",
+            "top_5_predictions": [
+                "e5g4",
+                "e5f3",
+                "e5d3",
+                "e5c4",
+                "e5g6"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 68,
+            "game_number": 50,
+            "move_number": 32,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "queen",
+            "frequency_category": "regular",
+            "actual_move": "c3b4",
+            "predicted_move": "b8c6",
+            "top_5_predictions": [
+                "b8c6",
+                "c3d4",
+                "f7f6",
+                "c3a1",
+                "e5d3"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 69,
+            "game_number": 50,
+            "move_number": 34,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "pawn",
+            "frequency_category": "very_frequent",
+            "actual_move": "g7g6",
+            "predicted_move": "b8c6",
+            "top_5_predictions": [
+                "b8c6",
+                "d5d4",
+                "f7f6",
+                "b4d6",
+                "g7g6"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": true
+        },
+        {
+            "row": 70,
+            "game_number": 50,
+            "move_number": 36,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "queen",
+            "frequency_category": "rare",
+            "actual_move": "b4h4",
+            "predicted_move": "f7f6",
+            "top_5_predictions": [
+                "f7f6",
+                "b8c6",
+                "f8e8",
+                "d5d4",
+                "h7h6"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 71,
+            "game_number": 50,
+            "move_number": 38,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "king",
+            "frequency_category": "very_frequent",
+            "actual_move": "g8h7",
+            "predicted_move": "g8h8",
+            "top_5_predictions": [
+                "g8h8",
+                "g8h7",
+                "g8g7",
+                "b8c6",
+                "f8e8"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 72,
+            "game_number": 50,
+            "move_number": 40,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "rook",
+            "frequency_category": "regular",
+            "actual_move": "f8h8",
+            "predicted_move": "h7h6",
+            "top_5_predictions": [
+                "h7h6",
+                "f7f6",
+                "b8c6",
+                "h4h3",
+                "e5c4"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 73,
+            "game_number": 50,
+            "move_number": 42,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "knight",
+            "frequency_category": "frequent",
+            "actual_move": "e5f3",
+            "predicted_move": "h4g3",
+            "top_5_predictions": [
+                "h4g3",
+                "h4h3",
+                "e5g4",
+                "e5f3",
+                "e5d3"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": true
+        },
+        {
+            "row": 75,
+            "game_number": 50,
+            "move_number": 46,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "queen",
+            "frequency_category": "uncommon",
+            "actual_move": "h4h6",
+            "predicted_move": "h4e7",
+            "top_5_predictions": [
+                "h4e7",
+                "h4h3",
+                "h4g5",
+                "h4g3",
+                "h4g4"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 76,
+            "game_number": 50,
+            "move_number": 48,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "knight",
+            "frequency_category": "very_frequent",
+            "actual_move": "c6d4",
+            "predicted_move": "h6h5",
+            "top_5_predictions": [
+                "h6h5",
+                "e6e5",
+                "h8g8",
+                "b7b6",
+                "h6g5"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 77,
+            "game_number": 50,
+            "move_number": 50,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "pawn",
+            "frequency_category": "very_frequent",
+            "actual_move": "e6e5",
+            "predicted_move": "d4f3",
+            "top_5_predictions": [
+                "d4f3",
+                "d4c6",
+                "d4e2",
+                "d4f5",
+                "d4b5"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 78,
+            "game_number": 50,
+            "move_number": 52,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "bishop",
+            "frequency_category": "frequent",
+            "actual_move": "c8h3",
+            "predicted_move": "b7b5",
+            "top_5_predictions": [
+                "b7b5",
+                "c8e6",
+                "b7b6",
+                "c8f5",
+                "c8d7"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 79,
+            "game_number": 50,
+            "move_number": 54,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "king",
+            "frequency_category": "regular",
+            "actual_move": "h7g7",
+            "predicted_move": "a8d8",
+            "top_5_predictions": [
+                "a8d8",
+                "a8e8",
+                "b7b6",
+                "h6h5",
+                "f7f5"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 80,
+            "game_number": 50,
+            "move_number": 56,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "rook",
+            "frequency_category": "very_frequent",
+            "actual_move": "a8d8",
+            "predicted_move": "a8e8",
+            "top_5_predictions": [
+                "a8e8",
+                "a8d8",
+                "a8f8",
+                "a8g8",
+                "a8c8"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 81,
+            "game_number": 50,
+            "move_number": 58,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "queen",
+            "frequency_category": "frequent",
+            "actual_move": "h6h5",
+            "predicted_move": "d8f8",
+            "top_5_predictions": [
+                "d8f8",
+                "g7g8",
+                "g7h7",
+                "h8e8",
+                "d8e8"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 82,
+            "game_number": 50,
+            "move_number": 60,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "queen",
+            "frequency_category": "uncommon",
+            "actual_move": "h5d1",
+            "predicted_move": "h5g4",
+            "top_5_predictions": [
+                "h5g4",
+                "h5h4",
+                "g7h6",
+                "d8e8",
+                "g7g8"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 83,
+            "game_number": 50,
+            "move_number": 62,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "bishop",
+            "frequency_category": "regular",
+            "actual_move": "h3e6",
+            "predicted_move": "d1e1",
+            "top_5_predictions": [
+                "d1e1",
+                "d1c1",
+                "d1d2",
+                "d1c2",
+                "d8e8"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 84,
+            "game_number": 50,
+            "move_number": 64,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "bishop",
+            "frequency_category": "regular",
+            "actual_move": "e6f7",
+            "predicted_move": "g7f7",
+            "top_5_predictions": [
+                "g7f7",
+                "g7h6",
+                "g7g8",
+                "e6f7"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": true
+        },
+        {
+            "row": 85,
+            "game_number": 50,
+            "move_number": 66,
+            "color": "black",
+            "phase": "middlegame",
+            "piece_type": "bishop",
+            "frequency_category": "regular",
+            "actual_move": "f7d5",
+            "predicted_move": "d1e1",
+            "top_5_predictions": [
+                "d1e1",
+                "d1g4",
+                "d1h5",
+                "d4f3",
+                "d1d2"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 94,
+            "game_number": 64,
+            "move_number": 14,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "pawn",
+            "frequency_category": "frequent",
+            "actual_move": "f6f5",
+            "predicted_move": "b8c6",
+            "top_5_predictions": [
+                "b8c6",
+                "e6e5",
+                "d7d6",
+                "d7d5",
+                "c5d4"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 96,
+            "game_number": 64,
+            "move_number": 18,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "rook",
+            "frequency_category": "very_frequent",
+            "actual_move": "h8g8",
+            "predicted_move": "c6d4",
+            "top_5_predictions": [
+                "c6d4",
+                "c5d4",
+                "d7d5",
+                "e6e5",
+                "e8g8"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 97,
+            "game_number": 64,
+            "move_number": 20,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "pawn",
+            "frequency_category": "very_frequent",
+            "actual_move": "d7d5",
+            "predicted_move": "c6d4",
+            "top_5_predictions": [
+                "c6d4",
+                "e6e5",
+                "d7d5",
+                "c5d4",
+                "c6b4"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 98,
+            "game_number": 64,
+            "move_number": 22,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "bishop",
+            "frequency_category": "very_frequent",
+            "actual_move": "c8d7",
+            "predicted_move": "e6e5",
+            "top_5_predictions": [
+                "e6e5",
+                "c5e3",
+                "d5d4",
+                "c6d4",
+                "c5d4"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 100,
+            "game_number": 64,
+            "move_number": 26,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "pawn",
+            "frequency_category": "very_frequent",
+            "actual_move": "d5d4",
+            "predicted_move": "b6a5",
+            "top_5_predictions": [
+                "b6a5",
+                "b6c5",
+                "c6b4",
+                "b6c7",
+                "e6e5"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 101,
+            "game_number": 64,
+            "move_number": 28,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "pawn",
+            "frequency_category": "regular",
+            "actual_move": "d4c3",
+            "predicted_move": "c6b4",
+            "top_5_predictions": [
+                "c6b4",
+                "f7f6",
+                "b6a5",
+                "a8d8",
+                "a8c8"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 102,
+            "game_number": 64,
+            "move_number": 30,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "knight",
+            "frequency_category": "frequent",
+            "actual_move": "c6b4",
+            "predicted_move": "c6d4",
+            "top_5_predictions": [
+                "c6d4",
+                "c6b4",
+                "c6a5",
+                "a8d8",
+                "c6e5"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 103,
+            "game_number": 64,
+            "move_number": 32,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "knight",
+            "frequency_category": "regular",
+            "actual_move": "b4c2",
+            "predicted_move": "b6a5",
+            "top_5_predictions": [
+                "b6a5",
+                "b6c7",
+                "b6c5",
+                "b6c6",
+                "b6a6"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 104,
+            "game_number": 64,
+            "move_number": 34,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "queen",
+            "frequency_category": "very_frequent",
+            "actual_move": "b6c7",
+            "predicted_move": "b6c5",
+            "top_5_predictions": [
+                "b6c5",
+                "b6b5",
+                "d7b5",
+                "b6c6",
+                "b6c7"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": true
+        },
+        {
+            "row": 105,
+            "game_number": 64,
+            "move_number": 36,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "bishop",
+            "frequency_category": "very_frequent",
+            "actual_move": "e3d4",
+            "predicted_move": "c7d8",
+            "top_5_predictions": [
+                "c7d8",
+                "c7b8",
+                "c7b6",
+                "c7e5",
+                "d7c6"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 106,
+            "game_number": 64,
+            "move_number": 38,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "queen",
+            "frequency_category": "rare",
+            "actual_move": "c7c3",
+            "predicted_move": "c7c5",
+            "top_5_predictions": [
+                "c7c5",
+                "c7b6",
+                "c7c6",
+                "c7d6",
+                "e8d8"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 107,
+            "game_number": 64,
+            "move_number": 40,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "bishop",
+            "frequency_category": "regular",
+            "actual_move": "d4c3",
+            "predicted_move": "d4f6",
+            "top_5_predictions": [
+                "d4f6",
+                "d4c3",
+                "d4b6",
+                "d4e5",
+                "d4e3"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 108,
+            "game_number": 64,
+            "move_number": 42,
+            "color": "black",
+            "phase": "middlegame",
+            "piece_type": "bishop",
+            "frequency_category": "regular",
+            "actual_move": "c3a1",
+            "predicted_move": "c3d4",
+            "top_5_predictions": [
+                "c3d4",
+                "c3e5",
+                "c3b2",
+                "e6e5",
+                "b7b6"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 109,
+            "game_number": 64,
+            "move_number": 44,
+            "color": "black",
+            "phase": "middlegame",
+            "piece_type": "king",
+            "frequency_category": "frequent",
+            "actual_move": "e8d7",
+            "predicted_move": "g8h8",
+            "top_5_predictions": [
+                "g8h8",
+                "e8e7",
+                "b7b6",
+                "a8c8",
+                "g8g7"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 110,
+            "game_number": 64,
+            "move_number": 46,
+            "color": "black",
+            "phase": "middlegame",
+            "piece_type": "rook",
+            "frequency_category": "very_frequent",
+            "actual_move": "a8b8",
+            "predicted_move": "d7c7",
+            "top_5_predictions": [
+                "d7c7",
+                "d7e8",
+                "a8b8",
+                "a8c8",
+                "d7e7"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 111,
+            "game_number": 64,
+            "move_number": 48,
+            "color": "black",
+            "phase": "middlegame",
+            "piece_type": "king",
+            "frequency_category": "regular",
+            "actual_move": "d7c7",
+            "predicted_move": "d7e7",
+            "top_5_predictions": [
+                "d7e7",
+                "d7c7",
+                "d7d6",
+                "f7f6",
+                "d7e8"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 112,
+            "game_number": 64,
+            "move_number": 50,
+            "color": "black",
+            "phase": "middlegame",
+            "piece_type": "rook",
+            "frequency_category": "uncommon",
+            "actual_move": "g8d8",
+            "predicted_move": "c7d6",
+            "top_5_predictions": [
+                "c7d6",
+                "b8d8",
+                "c7d7",
+                "e6e5",
+                "b8c8"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 113,
+            "game_number": 64,
+            "move_number": 52,
+            "color": "black",
+            "phase": "middlegame",
+            "piece_type": "king",
+            "frequency_category": "frequent",
+            "actual_move": "c7d6",
+            "predicted_move": "c7b6",
+            "top_5_predictions": [
+                "c7b6",
+                "c7d6",
+                "c7d7"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 114,
+            "game_number": 64,
+            "move_number": 54,
+            "color": "black",
+            "phase": "middlegame",
+            "piece_type": "king",
+            "frequency_category": "regular",
+            "actual_move": "d6e7",
+            "predicted_move": "d6c7",
+            "top_5_predictions": [
+                "d6c7",
+                "d6e7",
+                "d6c5"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 115,
+            "game_number": 64,
+            "move_number": 56,
+            "color": "black",
+            "phase": "middlegame",
+            "piece_type": "rook",
+            "frequency_category": "regular",
+            "actual_move": "d8d2",
+            "predicted_move": "e7d6",
+            "top_5_predictions": [
+                "e7d6",
+                "d8e8",
+                "f7f6",
+                "e7f6",
+                "b8c8"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 116,
+            "game_number": 64,
+            "move_number": 58,
+            "color": "black",
+            "phase": "middlegame",
+            "piece_type": "rook",
+            "frequency_category": "rare",
+            "actual_move": "d2h2",
+            "predicted_move": "d2c2",
+            "top_5_predictions": [
+                "d2c2",
+                "d2d3",
+                "d2d1",
+                "e7d6",
+                "d2e2"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 117,
+            "game_number": 64,
+            "move_number": 60,
+            "color": "black",
+            "phase": "middlegame",
+            "piece_type": "king",
+            "frequency_category": "very_frequent",
+            "actual_move": "e7f6",
+            "predicted_move": "e7d6",
+            "top_5_predictions": [
+                "e7d6",
+                "e7f6",
+                "e7f8",
+                "e7d8",
+                "e7e8"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 118,
+            "game_number": 64,
+            "move_number": 62,
+            "color": "black",
+            "phase": "middlegame",
+            "piece_type": "rook",
+            "frequency_category": "uncommon",
+            "actual_move": "b8g8",
+            "predicted_move": "h7h6",
+            "top_5_predictions": [
+                "h7h6",
+                "e6e5",
+                "h2h3",
+                "f6g6",
+                "h7h5"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 120,
+            "game_number": 64,
+            "move_number": 66,
+            "color": "black",
+            "phase": "middlegame",
+            "piece_type": "pawn",
+            "frequency_category": "regular",
+            "actual_move": "g4g3",
+            "predicted_move": "f6g6",
+            "top_5_predictions": [
+                "f6g6",
+                "e6e5",
+                "f6g7",
+                "h7h6",
+                "h7h5"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 122,
+            "game_number": 64,
+            "move_number": 70,
+            "color": "black",
+            "phase": "middlegame",
+            "piece_type": "rook",
+            "frequency_category": "regular",
+            "actual_move": "h2g2",
+            "predicted_move": "e6e5",
+            "top_5_predictions": [
+                "e6e5",
+                "h2g2",
+                "f6f5",
+                "h2h3",
+                "f6g6"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 123,
+            "game_number": 64,
+            "move_number": 72,
+            "color": "black",
+            "phase": "endgame",
+            "piece_type": "rook",
+            "frequency_category": "rare",
+            "actual_move": "g2a2",
+            "predicted_move": "g2h2",
+            "top_5_predictions": [
+                "g2h2",
+                "g2f2",
+                "g2g3",
+                "g8b8",
+                "g2g1"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 124,
+            "game_number": 64,
+            "move_number": 74,
+            "color": "black",
+            "phase": "endgame",
+            "piece_type": "pawn",
+            "frequency_category": "frequent",
+            "actual_move": "h7h5",
+            "predicted_move": "f6g6",
+            "top_5_predictions": [
+                "f6g6",
+                "a2a1",
+                "a2a3",
+                "h7h6",
+                "a2a4"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 126,
+            "game_number": 64,
+            "move_number": 78,
+            "color": "black",
+            "phase": "endgame",
+            "piece_type": "pawn",
+            "frequency_category": "frequent",
+            "actual_move": "h5h4",
+            "predicted_move": "f6g6",
+            "top_5_predictions": [
+                "f6g6",
+                "g8h8",
+                "g8g7",
+                "f6e6",
+                "a2a1"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 127,
+            "game_number": 64,
+            "move_number": 80,
+            "color": "black",
+            "phase": "endgame",
+            "piece_type": "pawn",
+            "frequency_category": "frequent",
+            "actual_move": "h4h3",
+            "predicted_move": "g8g7",
+            "top_5_predictions": [
+                "g8g7",
+                "g8h8",
+                "f6g6",
+                "a2a1",
+                "a2d2"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 129,
+            "game_number": 64,
+            "move_number": 84,
+            "color": "black",
+            "phase": "endgame",
+            "piece_type": "pawn",
+            "frequency_category": "regular",
+            "actual_move": "h3h2",
+            "predicted_move": "e7e8",
+            "top_5_predictions": [
+                "e7e8",
+                "e7d8",
+                "e7d7",
+                "a2a1",
+                "e7f8"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 130,
+            "game_number": 64,
+            "move_number": 86,
+            "color": "black",
+            "phase": "endgame",
+            "piece_type": "king",
+            "frequency_category": "regular",
+            "actual_move": "e7f8",
+            "predicted_move": "e7d8",
+            "top_5_predictions": [
+                "e7d8",
+                "e7e8",
+                "e7d6",
+                "e7f8"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": true
+        },
+        {
+            "row": 131,
+            "game_number": 64,
+            "move_number": 88,
+            "color": "black",
+            "phase": "endgame",
+            "piece_type": "rook",
+            "frequency_category": "rare",
+            "actual_move": "a2a6",
+            "predicted_move": "g8g7",
+            "top_5_predictions": [
+                "g8g7",
+                "g8h8",
+                "f8e8",
+                "a2a3",
+                "a2a1"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 132,
+            "game_number": 64,
+            "move_number": 90,
+            "color": "black",
+            "phase": "endgame",
+            "piece_type": "rook",
+            "frequency_category": "uncommon",
+            "actual_move": "a6a8",
+            "predicted_move": "a6a5",
+            "top_5_predictions": [
+                "a6a5",
+                "g8g7",
+                "f8e8",
+                "g8h8",
+                "f7f6"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 133,
+            "game_number": 64,
+            "move_number": 92,
+            "color": "black",
+            "phase": "endgame",
+            "piece_type": "rook",
+            "frequency_category": "very_frequent",
+            "actual_move": "g8h8",
+            "predicted_move": "a8e8",
+            "top_5_predictions": [
+                "a8e8",
+                "g8h8",
+                "a8d8",
+                "a8c8",
+                "f8e8"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 134,
+            "game_number": 64,
+            "move_number": 94,
+            "color": "black",
+            "phase": "endgame",
+            "piece_type": "rook",
+            "frequency_category": "regular",
+            "actual_move": "a8a3",
+            "predicted_move": "f8g8",
+            "top_5_predictions": [
+                "f8g8",
+                "h8g8",
+                "f8e7",
+                "f8e8",
+                "a8e8"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 135,
+            "game_number": 64,
+            "move_number": 96,
+            "color": "black",
+            "phase": "endgame",
+            "piece_type": "rook",
+            "frequency_category": "rare",
+            "actual_move": "a3g3",
+            "predicted_move": "a3a2",
+            "top_5_predictions": [
+                "a3a2",
+                "h8g8",
+                "h8h7",
+                "f8g8",
+                "a3b3"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 136,
+            "game_number": 64,
+            "move_number": 98,
+            "color": "black",
+            "phase": "endgame",
+            "piece_type": "rook",
+            "frequency_category": "rare",
+            "actual_move": "g3g1",
+            "predicted_move": "g3f3",
+            "top_5_predictions": [
+                "g3f3",
+                "g3g2",
+                "g3h3",
+                "g3g4",
+                "h8g8"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": false,
+            "top_5_correct": false
+        },
+        {
+            "row": 140,
+            "game_number": 66,
+            "move_number": 8,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "knight",
+            "frequency_category": "very_frequent",
+            "actual_move": "g8f6",
+            "predicted_move": "f8c5",
+            "top_5_predictions": [
+                "f8c5",
+                "g8f6",
+                "c6c5",
+                "d7d5",
+                "b6b2"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 141,
+            "game_number": 66,
+            "move_number": 10,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "pawn",
+            "frequency_category": "very_frequent",
+            "actual_move": "d7d5",
+            "predicted_move": "f8c5",
+            "top_5_predictions": [
+                "f8c5",
+                "d7d5",
+                "f8b4",
+                "c6c5",
+                "b6c7"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 143,
+            "game_number": 66,
+            "move_number": 14,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "bishop",
+            "frequency_category": "very_frequent",
+            "actual_move": "f8c5",
+            "predicted_move": "b8c6",
+            "top_5_predictions": [
+                "b8c6",
+                "f8e7",
+                "f8c5",
+                "f8b4",
+                "b6c6"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 145,
+            "game_number": 66,
+            "move_number": 18,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "queen",
+            "frequency_category": "frequent",
+            "actual_move": "a5c7",
+            "predicted_move": "c5b4",
+            "top_5_predictions": [
+                "c5b4",
+                "a5c7",
+                "a5b6",
+                "c5f2",
+                "b8c6"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 146,
+            "game_number": 66,
+            "move_number": 20,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "queen",
+            "frequency_category": "very_frequent",
+            "actual_move": "c7c5",
+            "predicted_move": "b8c6",
+            "top_5_predictions": [
+                "b8c6",
+                "c7c5",
+                "c7c6",
+                "a7a6",
+                "b8a6"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        },
+        {
+            "row": 148,
+            "game_number": 66,
+            "move_number": 24,
+            "color": "black",
+            "phase": "opening",
+            "piece_type": "knight",
+            "frequency_category": "very_frequent",
+            "actual_move": "c6d4",
+            "predicted_move": "e8g8",
+            "top_5_predictions": [
+                "e8g8",
+                "e6e5",
+                "c6d4",
+                "c5e7",
+                "f6e4"
+            ],
+            "top_1_correct": false,
+            "top_3_correct": true,
+            "top_5_correct": true
+        }
+    ],
+    "error_examples_saved": 100,
+    "notes": [
+        "Only validation data was analyzed.",
+        "Opponent moves were not used as target labels.",
+        "Legal move filtering was applied.",
+        "No Stockfish predictions or labels were used.",
+        "Game phase is an approximate material-based grouping.",
+        "Unseen target moves count as incorrect in overall accuracy.",
+        "Only the first 100 wrong prediction examples are saved."
+    ]
+}
