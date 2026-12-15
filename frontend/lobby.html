@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chess Lobby | Dare2Mate</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/lobby.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar lobby-navbar">
+
+        <a href="index.html" class="brand">
+            Dare2Mate<span>.</span>
+        </a>
+
+        <div class="lobby-user">
+
+            <!-- Profile Dashboard -->
+            <a
+                href="dashboard.html"
+                id="profileDashboardButton"
+                class="btn btn-outline">
+
+                My Profile
+
+            </a>
+
+            <!-- Notifications -->
+            <div class="notification-wrapper">
+
+                <button
+                    id="notificationButton"
+                    class="notification-button"
+                    type="button"
+                    aria-label="Open notifications"
+                    aria-expanded="false"
+                    aria-controls="notificationPanel">
+
+                    <span aria-hidden="true">♧</span>
+
+                    <span
+                        id="notificationBadge"
+                        class="notification-badge"
+                        hidden>
+                        0
+                    </span>
+
+                </button>
+
+                <section
+                    id="notificationPanel"
+                    class="notification-panel"
+                    aria-label="Notifications"
+                    hidden>
+
+                    <div class="notification-header">
+
+                        <div>
+                            <h2>Notifications</h2>
+
+                            <p id="notificationSummary">
+                                Your messages and invitations
+                            </p>
+                        </div>
+
+                        <button
+                            id="closeNotificationButton"
+                            class="notification-close"
+                            type="button"
+                            aria-label="Close notifications">
+
+                            ×
+
+                        </button>
+
+                    </div>
+
+                    <div
+                        id="notificationList"
+                        class="notification-list"
+                        aria-live="polite">
+
+                        <p class="notification-empty">
+                            Loading notifications...
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <span id="loggedInUsername">Player</span>
+
+            <button
+                id="logoutButton"
+                class="btn btn-outline"
+                type="button">
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- Main Lobby -->
+    <main class="lobby-container">
+
+        <section class="lobby-heading">
+
+            <p class="section-label">THE CHESS ARENA</p>
+
+            <h1>Your next move matters.</h1>
+
+            <p>
+                Challenge my AI and experience my personal playing style.
+            </p>
+
+        </section>
+
+
+        <!-- Game Setup -->
+        <section id="gameSetup" class="game-setup">
+
+            <div class="setup-card">
+
+                <h2>Choose your time control</h2>
+
+                <p>Select how much time you want for the game.</p>
+
+                <div class="time-control-options">
+
+                    <button
+                        class="time-control active"
+                        data-time-control="5"
+                        type="button">
+
+                        <strong>5 + 0</strong>
+                        <span>5 Minutes</span>
+
+                    </button>
+
+                    <button
+                        class="time-control"
+                        data-time-control="10"
+                        type="button">
+
+                        <strong>10 + 0</strong>
+                        <span>10 Minutes</span>
+
+                    </button>
+
+                    <button
+                        class="time-control"
+                        data-time-control="20"
+                        type="button">
+
+                        <strong>20 + 0</strong>
+                        <span>20 Minutes</span>
+
+                    </button>
+
+                </div>
+
+                <button
+                    id="startGameButton"
+                    class="btn btn-primary start-game-button"
+                    type="button">
+
+                    Start New Game
+
+                </button>
+
+                <p id="setupMessage" class="lobby-message"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Active Chess Game -->
+        <section id="gameArea" class="game-area" hidden>
+
+            <div class="game-information">
+
+                <div>
+                    <span class="info-label">OPPONENT</span>
+                    <h2>Dare2Mate AI</h2>
+                </div>
+
+                <div>
+                    <span class="info-label">TIME CONTROL</span>
+                    <strong id="gameTimeControl">5 + 0</strong>
+                </div>
+
+                <div>
+                    <span class="info-label">YOUR COLOR</span>
+                    <strong id="playerColor">White</strong>
+                </div>
+
+            </div>
+
+
+            <div class="chess-layout">
+
+                <div class="board-section">
+
+                    <div class="player-bar opponent-bar">
+
+                        <div class="player-details">
+
+                            <div class="player-avatar">♟</div>
+
+                            <div>
+                                <strong>Dare2Mate AI</strong>
+                                <span>Personal Chess AI</span>
+                            </div>
+
+                        </div>
+
+                        <div id="opponentClock" class="chess-clock">
+                            05:00
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="chessBoard"
+                        class="chess-board"
+                        aria-label="Interactive chessboard">
+
+                    </div>
+
+
+                    <div class="player-bar user-bar">
+
+                        <div class="player-details">
+
+                            <div class="player-avatar">♙</div>
+
+                            <div>
+                                <strong id="boardUsername">Player</strong>
+                                <span>You</span>
+                            </div>
+
+                        </div>
+
+                        <div id="playerClock" class="chess-clock">
+                            05:00
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Game Controls -->
+                <aside class="game-sidebar">
+
+                    <div class="game-status-card">
+
+                        <span class="info-label">GAME STATUS</span>
+
+                        <h3 id="gameStatus">
+                            Waiting to start
+                        </h3>
+
+                        <p id="gameMessage">
+                            Make your first move.
+                        </p>
+
+                    </div>
+
+
+                    <div class="move-history-card">
+
+                        <h3>Move History</h3>
+
+                        <div id="moveHistory" class="move-history">
+                            <p>No moves yet.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="game-actions">
+
+                        <button
+                            id="resignButton"
+                            class="btn btn-outline resign-button"
+                            type="button">
+
+                            Resign Game
+
+                        </button>
+
+                        <button
+                            id="newGameButton"
+                            class="btn btn-primary"
+                            type="button">
+
+                            New Game
+
+                        </button>
+
+                        <button
+                            id="backToSetupButton"
+                            class="btn btn-outline"
+                            type="button">
+
+                            Back to Lobby
+
+                        </button>
+
+                    </div>
+
+                    <p id="gameError" class="lobby-message error-message"></p>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- Game Result -->
+        <section id="gameResult" class="game-result" hidden>
+
+            <div class="result-card">
+
+                <p class="section-label">GAME COMPLETED</p>
+
+                <h2 id="resultTitle">Game Over</h2>
+
+                <p id="resultMessage"></p>
+
+                <button
+                    id="resultNewGameButton"
+                    class="btn btn-primary"
+                    type="button">
+
+                    Play Again
+
+                </button>
+
+                <button
+                    id="resultLobbyButton"
+                    class="btn btn-outline"
+                    type="button">
+
+                    Return to Lobby
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <p>© 2026 Dare2Mate. Dare to Mate?</p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="js/api.js"></script>
+    <script src="js/route-guard.js"></script>
+    <script src="js/lobby.js"></script>
+    <script src="js/notifications.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101713">
+    <meta name="description" content="Dare2Mate — Challenge a chess AI trained on Aman Kanojiya's own Lichess games.">
+    <title>Dare2Mate | Dare to Mate?</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="#" class="brand">
+            <span class="brand-icon">♞</span>
+            <span>Dare<span class="brand-highlight">2</span>Mate</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#about">About</a>
+            <a href="#model">AI Model</a>
+            <a href="#challenge">Challenge</a>
+        </nav>
+
+        <button class="nav-play" data-open-auth>Play Now ↗</button>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">A PERSONAL CHESS AI EXPERIENCE</span>
+
+                <h1>
+                    Every move has a mind.<br>
+                    <span>Can you beat mine?</span>
+                </h1>
+
+                <p class="hero-description">
+                    Meet Dare2Mate — a chess AI trained on my own
+                    Lichess games, designed to challenge you with
+                    my personal playing style.
+                </p>
+
+                <div class="hero-actions">
+                    <button class="primary-button" data-open-auth>
+                        Challenge the AI <span>→</span>
+                    </button>
+
+                    <a href="#model" class="secondary-button">
+                        Discover the AI ↓
+                    </a>
+                </div>
+
+                <div class="creator-mini">
+                    <div class="creator-avatar">AK</div>
+                    <div>
+                        <strong>Created by Aman Kanojiya</strong>
+                        <span>Engineer · Chess Player · AI Creator</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="board-label">
+                    <span class="live-dot"></span>
+                    DARE2MATE AI
+                </div>
+
+                <div class="hero-board" aria-label="Decorative chessboard">
+                    <div>♜</div><div class="light">♞</div><div>♝</div><div class="light">♛</div>
+                    <div>♚</div><div class="light">♝</div><div>♞</div><div class="light">♜</div>
+
+                    <div class="light">♟</div><div>♟</div><div class="light">♟</div><div>♟</div>
+                    <div class="light">♟</div><div>♟</div><div class="light">♟</div><div>♟</div>
+
+                    <div></div><div class="light"></div><div></div><div class="light"></div>
+                    <div></div><div class="light"></div><div></div><div class="light"></div>
+
+                    <div class="light"></div><div></div><div class="light"></div><div></div>
+                    <div class="light"></div><div></div><div class="light"></div><div></div>
+
+                    <div></div><div class="light"></div><div></div><div class="light"></div>
+                    <div></div><div class="light"></div><div></div><div class="light"></div>
+
+                    <div class="light"></div><div></div><div class="light"></div><div></div>
+                    <div class="light"></div><div></div><div class="light"></div><div></div>
+
+                    <div>♙</div><div class="light">♙</div><div>♙</div><div class="light">♙</div>
+                    <div>♙</div><div class="light">♙</div><div>♙</div><div class="light">♙</div>
+
+                    <div class="light">♖</div><div>♘</div><div class="light">♗</div><div>♕</div>
+                    <div class="light">♔</div><div>♗</div><div class="light">♘</div><div>♖</div>
+                </div>
+
+                <div class="board-caption">
+                    <span>♟</span> A different opponent. A personal challenge.
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section about-section" id="about">
+            <div class="section-heading">
+                <span class="eyebrow">THE PERSON BEHIND THE PROJECT</span>
+                <h2>Meet the mind behind <span>Dare2Mate.</span></h2>
+            </div>
+
+            <div class="about-card">
+                <div class="about-avatar">AK</div>
+                <div class="about-details">
+                    <h3>Aman Kanojiya</h3>
+                    <p class="about-role">Engineer · Chess Player · Creator</p>
+                    <p>
+                        Dare2Mate is a personal chess AI project created by
+                        Aman Kanojiya. The idea is simple: build an AI that
+                        learns from my own chess games and challenges other
+                        players to face my playing style.
+                    </p>
+                    <a href="https://lichess.org/@/AK_314285714"
+                       target="_blank" rel="noopener noreferrer"
+                       class="text-link">
+                        Find me on Lichess ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI MODEL -->
+        <section class="section model-section" id="model">
+            <div class="section-heading">
+                <span class="eyebrow">THE TECHNOLOGY</span>
+                <h2>Trained on my games.<br><span>Built to challenge you.</span></h2>
+                <p>
+                    The mind behind Dare2Mate is a machine-learning model
+                    trained using Aman Kanojiya's own Lichess game dataset.
+                </p>
+            </div>
+
+            <div class="model-grid">
+                <article class="info-card">
+                    <span class="card-number">01</span>
+                    <div class="info-icon">♟</div>
+                    <h3>Personal Game Dataset</h3>
+                    <p>
+                        The training dataset contains recorded games
+                        played by Aman Kanojiya on Lichess.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <span class="card-number">02</span>
+                    <div class="info-icon">⌘</div>
+                    <h3>History CNN Model</h3>
+                    <p>
+                        A History CNN model fine-tuned to learn from
+                        chess positions and move history.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <span class="card-number">03</span>
+                    <div class="info-icon">♜</div>
+                    <h3>Personal Playing Style</h3>
+                    <p>
+                        The model predicts moves using patterns learned
+                        from Aman's own recorded moves.
+                    </p>
+                </article>
+            </div>
+
+            <p class="model-note">
+                This is an imitation-learning model, not a traditional
+                chess engine. It aims to imitate the creator's playing style.
+            </p>
+        </section>
+
+        <!-- CHALLENGE -->
+        <section class="challenge-section" id="challenge">
+            <div class="challenge-content">
+                <span class="eyebrow">THE ULTIMATE DARE</span>
+                <h2>Five wins. One owner.<br><span>Are you ready?</span></h2>
+
+                <p>
+                    Defeat Dare2Mate AI five consecutive times.
+                    Complete the challenge and unlock your opportunity
+                    for a one-to-one chess match with Aman Kanojiya,
+                    the owner of this game.
+                </p>
+
+                <div class="win-steps" aria-label="Five consecutive wins">
+                    <span>01</span>
+                    <span>02</span>
+                    <span>03</span>
+                    <span>04</span>
+                    <span>05</span>
+                </div>
+
+                <p class="win-caption">WIN FIVE GAMES IN A ROW</p>
+
+                <button class="primary-button challenge-button" data-open-auth>
+                    Accept the Challenge <span>→</span>
+                </button>
+
+                <p class="challenge-footnote">
+                    One loss resets your consecutive-win streak.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <a href="#" class="brand">
+            <span class="brand-icon">♞</span>
+            <span>Dare<span class="brand-highlight">2</span>Mate</span>
+        </a>
+        <p>Created by Aman Kanojiya · Dare to Mate?</p>
+        <a href="https://lichess.org/@/AK_314285714"
+           target="_blank" rel="noopener noreferrer">Lichess ↗</a>
+    </footer>
+
+    <!-- REGISTRATION / LOGIN MODAL -->
+    <div class="modal-overlay" id="authModal" aria-hidden="true">
+        <div class="auth-modal" role="dialog" aria-modal="true"
+             aria-labelledby="modalTitle">
+
+            <button class="modal-close" id="closeModal"
+                    aria-label="Close">&times;</button>
+
+            <div class="modal-logo">♞</div>
+
+            <span class="eyebrow">YOUR CHESS CHALLENGE STARTS HERE</span>
+            <h2 id="modalTitle">Join Dare2Mate</h2>
+            <p class="modal-description">
+                Create your account and challenge the AI.
+                No email or phone number required.
+            </p>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-auth-tab="register">
+                    Register
+                </button>
+                <button class="auth-tab" data-auth-tab="login">
+                    Login
+                </button>
+            </div>
+
+            <form id="authForm">
+                <label for="username">Username</label>
+                <input id="username" name="username"
+                       type="text" placeholder="Choose your username"
+                       autocomplete="username" required minlength="3">
+
+                <label for="password">Password</label>
+                <input id="password" name="password"
+                       type="password" placeholder="Enter your password"
+                       autocomplete="new-password" required minlength="8">
+
+                <p class="auth-error" id="authError" role="alert"></p>
+
+                <button type="submit" class="primary-button auth-submit"
+                        id="authSubmit">
+                    Create Account →
+                </button>
+            </form>
+
+            <p class="privacy-note">
+                Your account requires only a username and password.
+            </p>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/homepage.js"></script>
+
+</body>
+</html>

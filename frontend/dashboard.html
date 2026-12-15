@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Dashboard | Dare2Mate</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar dashboard-navbar">
+
+        <a href="index.html" class="brand">
+            Dare2Mate<span>.</span>
+        </a>
+
+        <nav class="dashboard-navigation">
+
+            <a href="lobby.html" class="btn btn-outline">
+                Chess Lobby
+            </a>
+
+            <button
+                id="dashboardLogoutButton"
+                class="btn btn-outline"
+                type="button">
+                Logout
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Main Dashboard -->
+    <main class="dashboard-container">
+
+        <!-- Dashboard Heading -->
+        <section class="dashboard-heading">
+
+            <div>
+                <p class="section-label">PLAYER ACCOUNT</p>
+
+                <h1>My Dashboard</h1>
+
+                <p>
+                    Track your chess journey, performance and achievements.
+                </p>
+            </div>
+
+            <a href="lobby.html" class="btn btn-primary">
+                Play Chess
+            </a>
+
+        </section>
+
+
+        <!-- Profile Information -->
+        <section class="profile-section">
+
+            <div class="profile-card">
+
+                <div class="profile-avatar" aria-hidden="true">
+                    ♟
+                </div>
+
+                <div class="profile-information">
+
+                    <span class="dashboard-label">PLAYER PROFILE</span>
+
+                    <h2 id="profileDisplayName">Loading...</h2>
+
+                    <p id="profileUsername">@username</p>
+
+                    <p id="profileJoinDate">
+                        Member since: Loading...
+                    </p>
+
+                </div>
+
+                <div
+                    id="ownerChallengeStatus"
+                    class="challenge-status">
+                    Owner Challenge Locked
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="statistics-section">
+
+            <div class="dashboard-section-heading">
+                <h2>Your Statistics</h2>
+                <p>Your overall chess performance.</p>
+            </div>
+
+            <div class="statistics-grid">
+
+                <article class="stat-card">
+                    <span class="stat-label">TOTAL GAMES</span>
+                    <strong id="totalGames">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">WINS</span>
+                    <strong id="totalWins">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">LOSSES</span>
+                    <strong id="totalLosses">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">DRAWS</span>
+                    <strong id="totalDraws">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">CURRENT WIN STREAK</span>
+                    <strong id="currentWinStreak">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-label">BEST WIN STREAK</span>
+                    <strong id="bestWinStreak">0</strong>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Game History -->
+        <section class="history-section">
+
+            <div class="dashboard-section-heading history-heading">
+
+                <div>
+                    <h2>Game History</h2>
+
+                    <p>
+                        Review your previous games and their results.
+                    </p>
+                </div>
+
+                <button
+                    id="refreshHistoryButton"
+                    class="btn btn-outline"
+                    type="button">
+                    Refresh History
+                </button>
+
+            </div>
+
+
+            <!-- Filters -->
+            <div class="history-filters">
+
+                <div class="filter-group">
+
+                    <label for="gameResultFilter">
+                        Result
+                    </label>
+
+                    <select id="gameResultFilter">
+                        <option value="ALL">All Results</option>
+                        <option value="WIN">Wins</option>
+                        <option value="LOSS">Losses</option>
+                        <option value="DRAW">Draws</option>
+                        <option value="PENDING">In Progress</option>
+                    </select>
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <label for="gameOpponentFilter">
+                        Opponent
+                    </label>
+
+                    <select id="gameOpponentFilter">
+                        <option value="ALL">All Opponents</option>
+                        <option value="AI">Dare2Mate AI</option>
+                        <option value="OWNER">Owner</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- History Loading -->
+            <p
+                id="historyLoading"
+                class="dashboard-message"
+                aria-live="polite">
+                Loading your game history...
+            </p>
+
+
+            <!-- History Error -->
+            <p
+                id="historyError"
+                class="dashboard-message error-message"
+                hidden>
+            </p>
+
+
+            <!-- Game History Table -->
+            <div class="history-table-wrapper">
+
+                <table class="history-table">
+
+                    <thead>
+                        <tr>
+                            <th>Game ID</th>
+                            <th>Opponent</th>
+                            <th>Time Control</th>
+                            <th>Result</th>
+                            <th>Status</th>
+                            <th>Date &amp; Time (IST)</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="gameHistoryBody">
+
+                        <tr>
+                            <td colspan="7" class="empty-history">
+                                Your game history will appear here.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Pagination -->
+            <div class="history-pagination">
+
+                <button
+                    id="previousHistoryPage"
+                    class="btn btn-outline"
+                    type="button"
+                    disabled>
+                    Previous
+                </button>
+
+                <span id="historyPageInformation">
+                    Page 1
+                </span>
+
+                <button
+                    id="nextHistoryPage"
+                    class="btn btn-outline"
+                    type="button"
+                    disabled>
+                    Next
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Notifications -->
+        <section class="dashboard-notifications-section">
+
+            <div class="dashboard-section-heading">
+
+                <div>
+                    <h2>Notifications</h2>
+
+                    <p>
+                        Messages and invitations from Dare2Mate administration.
+                    </p>
+                </div>
+
+                <button
+                    id="refreshNotificationsButton"
+                    class="btn btn-outline"
+                    type="button">
+                    Refresh
+                </button>
+
+            </div>
+
+
+            <div class="dashboard-notification-summary">
+
+                <span>Unread Notifications</span>
+
+                <strong id="dashboardUnreadCount">0</strong>
+
+            </div>
+
+
+            <div
+                id="dashboardNotificationList"
+                class="dashboard-notification-list"
+                aria-live="polite">
+
+                <p class="dashboard-message">
+                    Loading notifications...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Game Details Modal -->
+        <div
+            id="gameDetailsModal"
+            class="dashboard-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="gameDetailsTitle"
+            hidden>
+
+            <div class="dashboard-modal-content">
+
+                <div class="modal-heading">
+
+                    <div>
+                        <span class="dashboard-label">GAME DETAILS</span>
+                        <h2 id="gameDetailsTitle">Game Details</h2>
+                    </div>
+
+                    <button
+                        id="closeGameDetailsButton"
+                        class="modal-close-button"
+                        type="button"
+                        aria-label="Close game details">
+                        ×
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="gameDetailsContent"
+                    class="game-details-content">
+
+                    Loading game details...
+
+                </div>
+
+
+                <div class="pgn-section">
+
+                    <h3>Game PGN</h3>
+
+                    <pre id="gamePGN">No PGN available.</pre>
+
+                    <button
+                        id="copyPGNButton"
+                        class="btn btn-outline"
+                        type="button">
+                        Copy PGN
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 Dare2Mate. Dare to Mate?</p>
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="js/api.js"></script>
+    <script src="js/route-guard.js"></script>
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

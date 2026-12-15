@@ -17,3 +17,6 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.log
+
+# SQLite database files
+*.sqlite3

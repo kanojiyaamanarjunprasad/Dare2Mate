@@ -1,0 +1,77 @@
+
+/* =========================================
+   DARE2MATE - ROLE-BASED PAGE ACCESS GUARD
+   ========================================= */
+
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const token = localStorage.getItem("dare2mate_token");
+
+    const page = window.location.pathname
+        .split("/")
+        .pop()
+        .toLowerCase();
+
+    const adminPages = ["admin-dashboard.html"];
+
+    const playerPages = [
+        "lobby.html",
+        "dashboard.html"
+    ];
+
+    if (
+        !adminPages.includes(page) &&
+        !playerPages.includes(page)
+    ) {
+        return;
+    }
+
+    if (!token) {
+        window.location.replace("index.html");
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            "http://127.0.0.1:8000/api/accounts/profile/",
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": `Token ${token}`,
+                    "Content-Type": "application/json"
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Authentication failed");
+        }
+
+        const profile = await response.json();
+
+        const isAdmin =
+            profile.is_staff === true ||
+            profile.is_superuser === true;
+
+        if (adminPages.includes(page) && !isAdmin) {
+            window.location.replace("lobby.html");
+            return;
+        }
+
+        if (playerPages.includes(page) && isAdmin) {
+            window.location.replace("admin-dashboard.html");
+            return;
+        }
+
+    } catch (error) {
+
+        console.error("Page access verification failed:", error);
+
+        localStorage.removeItem("dare2mate_token");
+        sessionStorage.removeItem("dare2mate_username");
+
+        window.location.replace("index.html");
+    }
+
+});

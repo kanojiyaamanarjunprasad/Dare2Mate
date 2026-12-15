@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dare2Mate platform administration dashboard">
+    <title>Admin Dashboard | Dare2Mate</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin-dashboard.css">
+</head>
+
+<body class="admin-dashboard-page">
+
+    <header class="admin-navbar">
+        <div class="admin-navbar-inner">
+
+            <a href="index.html" class="admin-brand">
+                <span class="admin-brand-icon">♟</span>
+                <span>Dare2Mate <small>ADMIN</small></span>
+            </a>
+
+            <div class="admin-navbar-actions">
+                <span id="adminUsername">Administrator</span>
+
+                <button
+                    id="adminLogoutButton"
+                    class="admin-logout-button"
+                    type="button">
+                    Logout
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="admin-main">
+
+        <section class="admin-welcome">
+            <div>
+                <p class="admin-eyebrow">PLATFORM CONTROL CENTER</p>
+                <h1>Admin Dashboard</h1>
+                <p>Manage players, games, messages and owner challenges.</p>
+            </div>
+
+            <button
+                id="refreshAdminDashboard"
+                class="admin-primary-button"
+                type="button">
+                ↻ Refresh Data
+            </button>
+        </section>
+
+        <div id="adminLoading" class="admin-status-message" hidden>
+            Loading dashboard data...
+        </div>
+
+        <div id="adminError" class="admin-error-message" hidden></div>
+
+        <section class="admin-statistics">
+
+            <article class="admin-stat-card">
+                <span class="admin-stat-icon">👥</span>
+                <div>
+                    <p>Total Players</p>
+                    <h2 id="adminTotalPlayers">0</h2>
+                </div>
+            </article>
+
+            <article class="admin-stat-card">
+                <span class="admin-stat-icon">♟</span>
+                <div>
+                    <p>Total Games</p>
+                    <h2 id="adminTotalGames">0</h2>
+                </div>
+            </article>
+
+            <article class="admin-stat-card">
+                <span class="admin-stat-icon">🏆</span>
+                <div>
+                    <p>Completed Games</p>
+                    <h2 id="adminCompletedGames">0</h2>
+                </div>
+            </article>
+
+            <article class="admin-stat-card">
+                <span class="admin-stat-icon">⚡</span>
+                <div>
+                    <p>Active Games</p>
+                    <h2 id="adminActiveGames">0</h2>
+                </div>
+            </article>
+
+        </section>
+
+        <nav class="admin-section-navigation">
+
+            <button
+                class="admin-tab-button active"
+                data-admin-tab="players"
+                type="button">
+                Players
+            </button>
+
+            <button
+                class="admin-tab-button"
+                data-admin-tab="games"
+                type="button">
+                Games
+            </button>
+
+            <button
+                class="admin-tab-button"
+                data-admin-tab="messages"
+                type="button">
+                Messages
+            </button>
+
+            <button
+                class="admin-tab-button"
+                data-admin-tab="challenges"
+                type="button">
+                Owner Challenges
+            </button>
+
+        </nav>
+
+        <!-- Players Section -->
+        <section id="playersAdminSection" class="admin-content-section">
+
+            <div class="admin-section-heading">
+                <div>
+                    <h2>Player Management</h2>
+                    <p>View registered players and their progress.</p>
+                </div>
+
+                <input
+                    type="search"
+                    id="playerSearchInput"
+                    placeholder="Search username..."
+                    aria-label="Search players"
+                >
+            </div>
+
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Player</th>
+                            <th>Username</th>
+                            <th>Joined</th>
+                            <th>Status</th>
+                            <th>Current Streak</th>
+                            <th>Best Streak</th>
+                            <th>Owner Challenge</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="adminPlayersTableBody">
+                        <tr>
+                            <td colspan="9">Loading players...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Games Section -->
+        <section id="gamesAdminSection" class="admin-content-section" hidden>
+
+            <div class="admin-section-heading">
+                <div>
+                    <h2>Game Management</h2>
+                    <p>Inspect games played across the platform.</p>
+                </div>
+            </div>
+
+            <div class="admin-game-filters">
+
+                <input
+                    type="search"
+                    id="gamePlayerFilter"
+                    placeholder="Player username..."
+                    aria-label="Filter games by player"
+                >
+
+                <select id="gameResultFilter" aria-label="Filter by result">
+                    <option value="">All Results</option>
+                    <option value="WIN">Win</option>
+                    <option value="LOSS">Loss</option>
+                    <option value="DRAW">Draw</option>
+                    <option value="PENDING">Pending</option>
+                </select>
+
+                <select id="gameOpponentFilter" aria-label="Filter by opponent">
+                    <option value="">All Opponents</option>
+                    <option value="AI">AI</option>
+                    <option value="OWNER">Owner</option>
+                </select>
+
+                <button
+                    id="applyGameFilters"
+                    class="admin-primary-button"
+                    type="button">
+                    Apply Filters
+                </button>
+
+                <button
+                    id="clearGameFilters"
+                    class="admin-secondary-button"
+                    type="button">
+                    Clear
+                </button>
+
+            </div>
+
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Game ID</th>
+                            <th>Player</th>
+                            <th>Opponent</th>
+                            <th>Time Control</th>
+                            <th>Colour</th>
+                            <th>Status</th>
+                            <th>Result</th>
+                            <th>Game Date (IST)</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="adminGamesTableBody">
+                        <tr>
+                            <td colspan="9">Loading games...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="admin-pagination">
+                <button id="adminPreviousGames" disabled type="button">
+                    Previous
+                </button>
+
+                <span id="adminGamePageInfo">Page 1</span>
+
+                <button id="adminNextGames" disabled type="button">
+                    Next
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Messages Section -->
+        <section id="messagesAdminSection" class="admin-content-section" hidden>
+
+            <div class="admin-section-heading">
+                <div>
+                    <h2>Player Notifications</h2>
+                    <p>Send messages and clickable links to players.</p>
+                </div>
+            </div>
+
+            <form id="adminMessageForm" class="admin-message-form">
+
+                <label for="messageRecipient">Select Player</label>
+                <select id="messageRecipient" required>
+                    <option value="">Choose a player</option>
+                </select>
+
+                <label for="adminMessageSubject">Message Subject</label>
+                <input
+                    type="text"
+                    id="adminMessageSubject"
+                    maxlength="150"
+                    placeholder="Enter message subject"
+                    required
+                >
+
+                <label for="adminMessageText">Message</label>
+                <textarea
+                    id="adminMessageText"
+                    rows="5"
+                    maxlength="5000"
+                    placeholder="Write your message..."
+                    required
+                ></textarea>
+
+                <label for="adminMessageLink">Optional Clickable Link</label>
+                <input
+                    type="url"
+                    id="adminMessageLink"
+                    placeholder="https://example.com"
+                >
+
+                <button type="submit" class="admin-primary-button">
+                    Send Notification
+                </button>
+
+                <p
+                    id="adminMessageStatus"
+                    class="admin-status-message"
+                    aria-live="polite">
+                </p>
+
+            </form>
+
+        </section>
+
+        <!-- Owner Challenges Section -->
+        <section id="challengesAdminSection" class="admin-content-section" hidden>
+
+            <div class="admin-section-heading">
+                <div>
+                    <h2>Owner Challenges</h2>
+                    <p>Manage invitations for eligible players.</p>
+                </div>
+            </div>
+
+            <div class="admin-challenge-form">
+
+                <label for="challengeRecipient">Select Eligible Player</label>
+
+                <select id="challengeRecipient">
+                    <option value="">Choose a player</option>
+                </select>
+
+                <button
+                    type="button"
+                    id="createOwnerInvitation"
+                    class="admin-primary-button">
+                    Generate Owner Invitation
+                </button>
+
+                <p
+                    id="ownerInvitationStatus"
+                    class="admin-status-message"
+                    aria-live="polite">
+                </p>
+
+            </div>
+
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Player</th>
+                            <th>Invitation</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Expiry</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="adminInvitationsTableBody">
+                        <tr>
+                            <td colspan="5">
+                                Invitation management will load here.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Game Details Modal -->
+        <div
+            id="adminGameDetailsModal"
+            class="admin-modal"
+            hidden
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="adminGameDetailsTitle">
+
+            <div class="admin-modal-content">
+
+                <div class="admin-modal-heading">
+                    <h2 id="adminGameDetailsTitle">Game Details</h2>
+
+                    <button
+                        type="button"
+                        id="closeAdminGameModal"
+                        aria-label="Close game details">
+                        ×
+                    </button>
+                </div>
+
+                <div id="adminGameDetailsContent">
+                    Loading game details...
+                </div>
+
+                <div class="admin-pgn-section">
+                    <h3>Game PGN</h3>
+
+                    <textarea
+                        id="adminGamePGN"
+                        rows="8"
+                        readonly>
+                    </textarea>
+
+                    <button
+                        type="button"
+                        id="copyAdminGamePGN"
+                        class="admin-secondary-button">
+                        Copy PGN
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="admin-footer">
+        <p>© 2026 Dare2Mate. Admin Control Center.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/route-guard.js"></script>
+    <script src="js/admin-dashboard.js"></script>
+
+</body>
+</html>

@@ -19,12 +19,13 @@ if str(PROJECT_ROOT) not in sys.path:
 from ai.models.chess_history_cnn import create_history_model
 
 
+# Active model: History CNN Fine-tuning Experiment 1 Recovery
 CHECKPOINT_PATH = (
     PROJECT_ROOT
     / "ai"
     / "training"
     / "checkpoints"
-    / "best_model_history.pth"
+    / "best_model_history_finetune_exp1_recovery.pth"
 )
 
 MAPPING_PATH = (
