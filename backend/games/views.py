@@ -1,9 +1,11 @@
-﻿import logging
+﻿
+import logging
 import secrets
 
 import chess
 import chess.pgn
 
+from django.contrib.auth import get_user_model
 from django.db import transaction
 from django.utils import timezone
 
@@ -13,6 +15,8 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from ai_engine.services import get_move_predictions
+
+from notifications.models import Notification
 
 from .models import ChessGame, GameMove, STANDARD_STARTING_FEN
 from .serializers import (
@@ -143,6 +147,7 @@ def _finish_game(game, result, end_reason):
     game.completed_at = timezone.now()
 
     user = game.player
+    newly_unlocked = False
 
     if game.opponent_type == ChessGame.OpponentType.AI:
         if result == ChessGame.Result.WIN:
@@ -153,8 +158,12 @@ def _finish_game(game, result, end_reason):
                 user.current_win_streak,
             )
 
-            if user.current_win_streak >= 5:
+            if (
+                user.current_win_streak >= 5
+                and not user.owner_challenge_unlocked
+            ):
                 user.owner_challenge_unlocked = True
+                newly_unlocked = True
         else:
             user.current_win_streak = 0
 
@@ -165,6 +174,34 @@ def _finish_game(game, result, end_reason):
                 "owner_challenge_unlocked",
             ]
         )
+
+        if newly_unlocked:
+
+            def create_admin_notifications():
+                User = get_user_model()
+
+                admin_users = User.objects.filter(
+                    is_active=True,
+                    is_staff=True,
+                ).exclude(pk=user.pk)
+
+                for admin_user in admin_users:
+                    Notification.objects.create(
+                        sender=user,
+                        recipient=admin_user,
+                        notification_type=(
+                            Notification.NotificationType.MESSAGE
+                        ),
+                        subject="Five consecutive AI wins achieved",
+                        message=(
+                            f"Player {user.username} has won "
+                            f"{user.current_win_streak} consecutive games "
+                            "against Dare2Mate AI and unlocked the owner challenge."
+                        ),
+                        link_url="",
+                    )
+
+            transaction.on_commit(create_admin_notifications)
 
     game.save(
         update_fields=[

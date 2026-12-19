@@ -9,6 +9,187 @@
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/admin-dashboard.css">
+
+    <style>
+        /* Admin notification bell */
+        .admin-notification-wrapper {
+            position: relative;
+        }
+
+        .admin-notification-button {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            color: #f0d9b5;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .admin-notification-button:hover {
+            background: rgba(255,255,255,.08);
+        }
+
+        .admin-notification-badge {
+            position: absolute;
+            top: -7px;
+            right: -7px;
+            min-width: 19px;
+            height: 19px;
+            padding: 0 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e34b4b;
+            color: white;
+            border: 2px solid #10100e;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .admin-notification-badge[hidden],
+        .admin-notification-panel[hidden] {
+            display: none;
+        }
+
+        .admin-notification-panel {
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            z-index: 1000;
+            width: min(390px, calc(100vw - 30px));
+            max-height: 470px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background: #1b1916;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 13px;
+            box-shadow: 0 18px 45px rgba(0,0,0,.45);
+        }
+
+        .admin-notification-panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            border-bottom: 1px solid rgba(255,255,255,.12);
+        }
+
+        .admin-notification-panel-header h2 {
+            margin: 0 0 5px;
+            font-size: 17px;
+        }
+
+        .admin-notification-panel-header p {
+            margin: 0;
+            color: #bdb8af;
+            font-size: 12px;
+        }
+
+        .admin-notification-close {
+            background: transparent;
+            color: white;
+            border: 0;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .admin-notification-list {
+            overflow-y: auto;
+            padding: 12px;
+        }
+
+        .admin-notification-item {
+            padding: 13px;
+            margin-bottom: 9px;
+            background: #292620;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 9px;
+        }
+
+        .admin-notification-item.unread {
+            border-left: 3px solid #e6bd58;
+        }
+
+        .admin-notification-item h3 {
+            margin: 0 0 8px;
+            font-size: 13px;
+        }
+
+        .admin-notification-item p {
+            margin: 0 0 8px;
+            color: #d0ccc5;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .admin-notification-meta {
+            color: #aaa !important;
+            font-size: 11px !important;
+        }
+
+        .admin-notification-empty {
+            padding: 18px 8px;
+            color: #c1c1c1;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .admin-notification-view-all {
+            padding: 13px;
+            width: 100%;
+            background: transparent;
+            color: #f0d9b5;
+            border: 0;
+            border-top: 1px solid rgba(255,255,255,.12);
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .admin-notification-view-all:hover {
+            background: rgba(255,255,255,.05);
+        }
+
+        .admin-win-streak-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .admin-win-streak-card {
+            padding: 18px;
+            background: #292620;
+            border: 1px solid rgba(255,255,255,.12);
+            border-left: 4px solid #e6bd58;
+            border-radius: 10px;
+        }
+
+        .admin-win-streak-card h3 {
+            margin: 0 0 8px;
+        }
+
+        .admin-win-streak-card p {
+            margin: 0 0 8px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 560px) {
+            .admin-notification-panel {
+                right: -55px;
+            }
+
+            .admin-navbar-actions {
+                gap: 10px;
+            }
+        }
+    </style>
 </head>
 
 <body class="admin-dashboard-page">
@@ -22,7 +203,72 @@
             </a>
 
             <div class="admin-navbar-actions">
+
                 <span id="adminUsername">Administrator</span>
+
+                <!-- ADMIN NOTIFICATION BELL -->
+                <div class="admin-notification-wrapper">
+
+                    <button
+                        id="adminNotificationButton"
+                        class="admin-notification-button"
+                        type="button"
+                        aria-label="Open admin notifications"
+                        aria-expanded="false"
+                        aria-controls="adminNotificationPanel">
+
+                        <span aria-hidden="true">🔔</span>
+
+                        <span
+                            id="adminNotificationBadge"
+                            class="admin-notification-badge"
+                            hidden>
+                            0
+                        </span>
+                    </button>
+
+                    <section
+                        id="adminNotificationPanel"
+                        class="admin-notification-panel"
+                        aria-label="Admin notifications"
+                        hidden>
+
+                        <div class="admin-notification-panel-header">
+                            <div>
+                                <h2>Notifications</h2>
+                                <p id="adminNotificationSummary">
+                                    Win-streak achievements
+                                </p>
+                            </div>
+
+                            <button
+                                id="closeAdminNotificationPanel"
+                                class="admin-notification-close"
+                                type="button"
+                                aria-label="Close notifications">
+                                ×
+                            </button>
+                        </div>
+
+                        <div
+                            id="adminNotificationList"
+                            class="admin-notification-list"
+                            aria-live="polite">
+
+                            <p class="admin-notification-empty">
+                                Loading notifications...
+                            </p>
+                        </div>
+
+                        <button
+                            id="viewAllWinStreakNotifications"
+                            class="admin-notification-view-all"
+                            type="button">
+                            View all win-streak notifications
+                        </button>
+
+                    </section>
+                </div>
 
                 <button
                     id="adminLogoutButton"
@@ -30,8 +276,8 @@
                     type="button">
                     Logout
                 </button>
-            </div>
 
+            </div>
         </div>
     </header>
 
@@ -119,6 +365,13 @@
 
             <button
                 class="admin-tab-button"
+                data-admin-tab="notifications"
+                type="button">
+                Win Streak Notifications
+            </button>
+
+            <button
+                class="admin-tab-button"
                 data-admin-tab="challenges"
                 type="button">
                 Owner Challenges
@@ -126,7 +379,7 @@
 
         </nav>
 
-        <!-- Players Section -->
+        <!-- PLAYERS SECTION -->
         <section id="playersAdminSection" class="admin-content-section">
 
             <div class="admin-section-heading">
@@ -169,7 +422,7 @@
 
         </section>
 
-        <!-- Games Section -->
+        <!-- GAMES SECTION -->
         <section id="gamesAdminSection" class="admin-content-section" hidden>
 
             <div class="admin-section-heading">
@@ -256,7 +509,7 @@
 
         </section>
 
-        <!-- Messages Section -->
+        <!-- MESSAGES SECTION -->
         <section id="messagesAdminSection" class="admin-content-section" hidden>
 
             <div class="admin-section-heading">
@@ -312,7 +565,43 @@
 
         </section>
 
-        <!-- Owner Challenges Section -->
+        <!-- WIN STREAK NOTIFICATIONS SECTION -->
+        <section
+            id="notificationsAdminSection"
+            class="admin-content-section"
+            hidden>
+
+            <div class="admin-section-heading">
+                <div>
+                    <h2>Win Streak Notifications</h2>
+                    <p>
+                        Players who have won five consecutive games
+                        against Dare2Mate AI.
+                    </p>
+                </div>
+
+                <button
+                    id="refreshWinStreakNotifications"
+                    class="admin-secondary-button"
+                    type="button">
+                    Refresh Notifications
+                </button>
+            </div>
+
+            <div
+                id="winStreakNotificationList"
+                class="admin-win-streak-list"
+                aria-live="polite">
+
+                <p class="admin-notification-empty">
+                    Open this section to load achievement notifications.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- OWNER CHALLENGES SECTION -->
         <section id="challengesAdminSection" class="admin-content-section" hidden>
 
             <div class="admin-section-heading">
@@ -369,7 +658,7 @@
 
         </section>
 
-        <!-- Game Details Modal -->
+        <!-- GAME DETAILS MODAL -->
         <div
             id="adminGameDetailsModal"
             class="admin-modal"
@@ -424,6 +713,7 @@
     <!-- JavaScript -->
     <script src="js/route-guard.js"></script>
     <script src="js/admin-dashboard.js"></script>
+    <script src="js/admin-notifications.js"></script>
 
 </body>
 </html>

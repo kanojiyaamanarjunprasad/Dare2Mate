@@ -160,5 +160,56 @@ USE_TZ = True
 STATIC_URL = "static/"
 
 
+# Email notifications (Gmail SMTP SSL)
+EMAIL_BACKEND = os.environ.get(
+    "EMAIL_BACKEND",
+    "config.email_backend.GmailEmailBackend",
+)
+
+EMAIL_HOST = os.environ.get(
+    "EMAIL_HOST",
+    "smtp.gmail.com",
+)
+
+EMAIL_PORT = int(
+    os.environ.get("EMAIL_PORT", "465")
+)
+
+EMAIL_USE_TLS = (
+    os.environ.get("EMAIL_USE_TLS", "False").lower() == "true"
+)
+
+EMAIL_USE_SSL = (
+    os.environ.get("EMAIL_USE_SSL", "True").lower() == "true"
+)
+
+EMAIL_HOST_USER = os.environ.get(
+    "EMAIL_HOST_USER",
+    "",
+)
+
+EMAIL_HOST_PASSWORD = os.environ.get(
+    "EMAIL_HOST_PASSWORD",
+    "",
+)
+
+DEFAULT_FROM_EMAIL = os.environ.get(
+    "DEFAULT_FROM_EMAIL",
+    EMAIL_HOST_USER,
+)
+
+
+# Dare2Mate owner notification
+OWNER_NOTIFICATION_EMAIL = os.environ.get(
+    "OWNER_NOTIFICATION_EMAIL",
+    "chessbyak@gmail.com",
+)
+
+OWNER_LICHESS_URL = os.environ.get(
+    "OWNER_LICHESS_URL",
+    "https://lichess.org/@/AK_314285714",
+)
+
+
 # Default primary key
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

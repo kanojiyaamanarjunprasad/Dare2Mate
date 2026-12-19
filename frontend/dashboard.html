@@ -38,7 +38,6 @@
 
     </header>
 
-
     <!-- Main Dashboard -->
     <main class="dashboard-container">
 
@@ -60,7 +59,6 @@
             </a>
 
         </section>
-
 
         <!-- Profile Information -->
         <section class="profile-section">
@@ -85,16 +83,29 @@
 
                 </div>
 
-                <div
-                    id="ownerChallengeStatus"
-                    class="challenge-status">
-                    Owner Challenge Locked
+                <div class="profile-challenge-information">
+
+                    <div
+                        id="ownerChallengeStatus"
+                        class="challenge-status">
+                        Owner Challenge Locked
+                    </div>
+
+                    <a
+                        id="ownerLichessProfileLink"
+                        class="owner-lichess-profile-link"
+                        href="https://lichess.org/@/AK_314285714"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        hidden>
+                        Visit Aman’s Lichess Profile ↗
+                    </a>
+
                 </div>
 
             </div>
 
         </section>
-
 
         <!-- Statistics -->
         <section class="statistics-section">
@@ -140,7 +151,6 @@
 
         </section>
 
-
         <!-- Game History -->
         <section class="history-section">
 
@@ -163,7 +173,6 @@
 
             </div>
 
-
             <!-- Filters -->
             <div class="history-filters">
 
@@ -183,7 +192,6 @@
 
                 </div>
 
-
                 <div class="filter-group">
 
                     <label for="gameOpponentFilter">
@@ -200,7 +208,6 @@
 
             </div>
 
-
             <!-- History Loading -->
             <p
                 id="historyLoading"
@@ -209,14 +216,12 @@
                 Loading your game history...
             </p>
 
-
             <!-- History Error -->
             <p
                 id="historyError"
                 class="dashboard-message error-message"
                 hidden>
             </p>
-
 
             <!-- Game History Table -->
             <div class="history-table-wrapper">
@@ -249,7 +254,6 @@
 
             </div>
 
-
             <!-- Pagination -->
             <div class="history-pagination">
 
@@ -277,7 +281,6 @@
 
         </section>
 
-
         <!-- Notifications -->
         <section class="dashboard-notifications-section">
 
@@ -300,7 +303,6 @@
 
             </div>
 
-
             <div class="dashboard-notification-summary">
 
                 <span>Unread Notifications</span>
@@ -308,7 +310,6 @@
                 <strong id="dashboardUnreadCount">0</strong>
 
             </div>
-
 
             <div
                 id="dashboardNotificationList"
@@ -322,7 +323,6 @@
             </div>
 
         </section>
-
 
         <!-- Game Details Modal -->
         <div
@@ -352,7 +352,6 @@
 
                 </div>
 
-
                 <div
                     id="gameDetailsContent"
                     class="game-details-content">
@@ -360,7 +359,6 @@
                     Loading game details...
 
                 </div>
-
 
                 <div class="pgn-section">
 
@@ -383,12 +381,10 @@
 
     </main>
 
-
     <!-- Footer -->
     <footer class="footer">
         <p>© 2026 Dare2Mate. Dare to Mate?</p>
     </footer>
-
 
     <!-- JavaScript -->
     <script src="js/api.js"></script>

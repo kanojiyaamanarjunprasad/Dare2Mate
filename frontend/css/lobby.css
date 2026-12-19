@@ -335,7 +335,7 @@ body:has(.lobby-container) {
     line-height: 1;
 }
 
-/* Traditional chessboard colours from reference image */
+/* Traditional chessboard colours */
 
 .chess-square.light {
     background: #F0D9B5 !important;
@@ -794,6 +794,7 @@ body:has(.lobby-container) {
 /* Responsive layout */
 
 @media (max-width: 900px) {
+
     .lobby-container {
         width: 96%;
         padding-top: 18px;
@@ -814,6 +815,7 @@ body:has(.lobby-container) {
 }
 
 @media (max-width: 700px) {
+
     .lobby-container {
         width: 94%;
         padding: 18px 0 35px;
@@ -865,6 +867,7 @@ body:has(.lobby-container) {
 }
 
 @media (max-width: 420px) {
+
     .game-information {
         gap: 5px;
     }
@@ -902,4 +905,378 @@ body:has(.lobby-container) {
 button:disabled {
     opacity: 0.55;
     cursor: not-allowed;
+}
+
+/* =========================================
+   EXISTING CONSECUTIVE-WIN PROGRESS TRACKER
+   ========================================= */
+
+.streak-progress {
+    margin: 8px 0 24px;
+    padding: 18px 16px 15px;
+    background: rgba(18, 16, 14, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 12px;
+    text-align: left;
+}
+
+.streak-progress-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.streak-progress-heading h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 11px;
+    letter-spacing: 1.25px;
+}
+
+.streak-progress-heading > span {
+    color: #f0d9b5;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.streak-steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.streak-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    color: #aaa;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.streak-step-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    color: #c7c7c7;
+    background: #242321;
+    font-size: 13px;
+    font-weight: 800;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.streak-step.completed {
+    color: #b9f5c7;
+}
+
+.streak-step.completed .streak-step-icon {
+    border-color: #27ae60;
+    color: #071b0e;
+    background: #39d477;
+}
+
+.streak-progress-message {
+    margin: 13px 0 0 !important;
+    color: #d1d1d1 !important;
+    font-size: 12px !important;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* =========================================
+   EXISTING OWNER CHALLENGE POPUP
+   ========================================= */
+
+.owner-challenge-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(5px);
+}
+
+.owner-challenge-modal[hidden] {
+    display: none !important;
+}
+
+.owner-challenge-card {
+    position: relative;
+    width: min(470px, 100%);
+    padding: 38px 30px 30px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    background: #292725;
+    color: #fff;
+    text-align: center;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+    animation: ownerChallengePop 0.25s ease-out;
+}
+
+.owner-challenge-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    border: 0;
+    background: transparent;
+    color: #ddd;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.owner-challenge-trophy {
+    display: grid;
+    place-items: center;
+    width: 66px;
+    height: 66px;
+    margin: 0 auto 16px;
+    border: 1px solid rgba(57, 212, 119, 0.45);
+    border-radius: 50%;
+    background: rgba(57, 212, 119, 0.12);
+    color: #64e493;
+    font-size: 34px;
+}
+
+.owner-challenge-card .section-label {
+    margin-bottom: 9px;
+    color: #75e99b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.owner-challenge-card h2 {
+    margin: 0 0 12px;
+    color: #fff;
+    font-size: 30px;
+}
+
+.owner-challenge-card > p:not(.section-label) {
+    margin: 0 auto 22px;
+    max-width: 360px;
+    color: #d1d1d1;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.owner-lichess-link {
+    display: block;
+    margin: 0 auto 18px;
+    color: #8ce9a9;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.owner-challenge-continue {
+    width: 100%;
+}
+
+@keyframes ownerChallengePop {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================
+   NEW OWNER STREAK TRACKER
+   Main lobby + completed game screen
+   ========================================= */
+
+.owner-streak-progress {
+    width: 100%;
+    margin: 22px 0;
+    padding: 18px 16px;
+    background: #12100E;
+    border: 1px solid var(--lobby-border);
+    border-radius: 12px;
+}
+
+.owner-streak-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.owner-streak-heading h3 {
+    margin: 0;
+    color: var(--lobby-text);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#ownerStreakCount,
+#ownerResultStreakCount {
+    color: var(--lobby-highlight);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.owner-streak-steps,
+#ownerStreakSteps,
+#ownerResultStreakSteps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.owner-streak-step,
+.owner-result-streak-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    color: var(--lobby-muted);
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.owner-streak-check {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    background: #454545;
+    color: var(--lobby-muted);
+    font-size: 13px;
+    font-weight: 700;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.owner-streak-step.completed,
+.owner-result-streak-step.completed {
+    color: #b9f5c7;
+}
+
+.owner-streak-step.completed .owner-streak-check,
+.owner-result-streak-step.completed .owner-streak-check {
+    background: #238636;
+    border-color: #2ea043;
+    color: #ffffff;
+}
+
+.owner-streak-message {
+    margin: 14px 0 0;
+    color: var(--lobby-muted);
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* Completed game tracker */
+
+.owner-result-streak-card {
+    width: 100%;
+    margin: 20px 0;
+    padding: 20px 16px;
+    background: #12100E;
+    border: 1px solid var(--lobby-border);
+    border-radius: 12px;
+    text-align: left;
+}
+
+.owner-result-streak-card .owner-streak-heading {
+    margin-bottom: 16px;
+}
+
+.owner-result-streak-card .owner-streak-heading h3 {
+    color: var(--lobby-text);
+    font-size: 15px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE STREAK TRACKERS
+   ========================================= */
+
+@media (max-width: 420px) {
+
+    .streak-progress {
+        padding: 15px 10px 12px;
+    }
+
+    .streak-steps {
+        gap: 3px;
+    }
+
+    .streak-step {
+        font-size: 10px;
+    }
+
+    .streak-step-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .owner-challenge-card {
+        padding: 34px 20px 22px;
+    }
+
+    .owner-streak-progress,
+    .owner-result-streak-card {
+        padding: 15px 10px;
+    }
+
+    .owner-streak-heading h3 {
+        font-size: 13px;
+    }
+
+    .owner-streak-steps,
+    #ownerStreakSteps,
+    #ownerResultStreakSteps {
+        gap: 4px;
+    }
+
+    .owner-streak-check {
+        width: 30px;
+        height: 30px;
+        font-size: 12px;
+    }
+
+    .owner-streak-step,
+    .owner-result-streak-step {
+        font-size: 10px;
+    }
+
+    .owner-streak-message {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .owner-streak-heading {
+        gap: 6px;
+    }
+
+    .owner-streak-heading h3 {
+        font-size: 12px;
+    }
+
+    .owner-streak-check {
+        width: 27px;
+        height: 27px;
+    }
 }

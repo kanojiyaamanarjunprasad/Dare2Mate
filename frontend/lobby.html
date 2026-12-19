@@ -25,14 +25,11 @@
 
         <div class="lobby-user">
 
-            <!-- Profile Dashboard -->
             <a
                 href="dashboard.html"
                 id="profileDashboardButton"
                 class="btn btn-outline">
-
                 My Profile
-
             </a>
 
             <!-- Notifications -->
@@ -78,9 +75,7 @@
                             class="notification-close"
                             type="button"
                             aria-label="Close notifications">
-
                             ×
-
                         </button>
 
                     </div>
@@ -106,9 +101,7 @@
                 id="logoutButton"
                 class="btn btn-outline"
                 type="button">
-
                 Logout
-
             </button>
 
         </div>
@@ -136,6 +129,67 @@
         <section id="gameSetup" class="game-setup">
 
             <div class="setup-card">
+
+                <!-- Owner Challenge Progress -->
+                <section
+                    class="streak-progress"
+                    aria-labelledby="streakProgressTitle">
+
+                    <div class="streak-progress-heading">
+
+                        <h3 id="streakProgressTitle">
+                            OWNER CHALLENGE PROGRESS
+                        </h3>
+
+                        <span id="streakProgressCount">
+                            0 / 5 wins
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="streak-steps"
+                        id="streakSteps"
+                        aria-label="Five consecutive wins required">
+
+                        <div class="streak-step" data-streak-step="1">
+                            <span class="streak-step-icon">1</span>
+                            <span>Win 1</span>
+                        </div>
+
+                        <div class="streak-step" data-streak-step="2">
+                            <span class="streak-step-icon">2</span>
+                            <span>Win 2</span>
+                        </div>
+
+                        <div class="streak-step" data-streak-step="3">
+                            <span class="streak-step-icon">3</span>
+                            <span>Win 3</span>
+                        </div>
+
+                        <div class="streak-step" data-streak-step="4">
+                            <span class="streak-step-icon">4</span>
+                            <span>Win 4</span>
+                        </div>
+
+                        <div class="streak-step" data-streak-step="5">
+                            <span class="streak-step-icon">5</span>
+                            <span>Win 5</span>
+                        </div>
+
+                    </div>
+
+                    <p
+                        id="streakProgressMessage"
+                        class="streak-progress-message"
+                        aria-live="polite">
+
+                        Win 5 consecutive games against the AI to challenge the owner.
+
+                    </p>
+
+                </section>
+
 
                 <h2>Choose your time control</h2>
 
@@ -242,7 +296,6 @@
                         id="chessBoard"
                         class="chess-board"
                         aria-label="Interactive chessboard">
-
                     </div>
 
 
@@ -303,27 +356,21 @@
                             id="resignButton"
                             class="btn btn-outline resign-button"
                             type="button">
-
                             Resign Game
-
                         </button>
 
                         <button
                             id="newGameButton"
                             class="btn btn-primary"
                             type="button">
-
                             New Game
-
                         </button>
 
                         <button
                             id="backToSetupButton"
                             class="btn btn-outline"
                             type="button">
-
                             Back to Lobby
-
                         </button>
 
                     </div>
@@ -348,6 +395,68 @@
 
                 <p id="resultMessage"></p>
 
+
+                <!-- Owner Challenge Progress After Game -->
+                <section
+                    class="streak-progress result-streak-progress"
+                    aria-labelledby="resultStreakTitle">
+
+                    <div class="streak-progress-heading">
+
+                        <h3 id="resultStreakTitle">
+                            OWNER CHALLENGE PROGRESS
+                        </h3>
+
+                        <span id="resultStreakProgressCount">
+                            0 / 5 wins
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="streak-steps"
+                        id="resultStreakSteps"
+                        aria-label="Five consecutive wins required">
+
+                        <div class="streak-step" data-streak-step="1">
+                            <span class="streak-step-icon">1</span>
+                            <span>Win 1</span>
+                        </div>
+
+                        <div class="streak-step" data-streak-step="2">
+                            <span class="streak-step-icon">2</span>
+                            <span>Win 2</span>
+                        </div>
+
+                        <div class="streak-step" data-streak-step="3">
+                            <span class="streak-step-icon">3</span>
+                            <span>Win 3</span>
+                        </div>
+
+                        <div class="streak-step" data-streak-step="4">
+                            <span class="streak-step-icon">4</span>
+                            <span>Win 4</span>
+                        </div>
+
+                        <div class="streak-step" data-streak-step="5">
+                            <span class="streak-step-icon">5</span>
+                            <span>Win 5</span>
+                        </div>
+
+                    </div>
+
+                    <p
+                        id="resultStreakProgressMessage"
+                        class="streak-progress-message"
+                        aria-live="polite">
+
+                        Your consecutive-win progress will appear here.
+
+                    </p>
+
+                </section>
+
+
                 <button
                     id="resultNewGameButton"
                     class="btn btn-primary"
@@ -371,6 +480,68 @@
         </section>
 
     </main>
+
+
+    <!-- Owner Challenge Unlocked Popup -->
+    <div
+        id="ownerChallengeModal"
+        class="owner-challenge-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ownerChallengeTitle"
+        aria-describedby="ownerChallengeDescription"
+        hidden>
+
+        <div class="owner-challenge-card">
+
+            <button
+                id="closeOwnerChallengeModal"
+                class="owner-challenge-close"
+                type="button"
+                aria-label="Close congratulations popup">
+
+                &times;
+
+            </button>
+
+            <div class="owner-challenge-trophy" aria-hidden="true">
+                ♛
+            </div>
+
+            <p class="section-label">
+                OWNER CHALLENGE UNLOCKED
+            </p>
+
+            <h2 id="ownerChallengeTitle">
+                Congratulations!
+            </h2>
+
+            <p id="ownerChallengeDescription">
+                You won 5 games in a row. Your next challenge is to face the owner!
+            </p>
+
+            <a
+                class="owner-lichess-link"
+                href="https://lichess.org/@/AK_314285714"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                Visit the owner's Lichess profile
+
+            </a>
+
+            <button
+                id="ownerChallengeContinueButton"
+                class="btn btn-primary owner-challenge-continue"
+                type="button">
+
+                Continue to Lobby
+
+            </button>
+
+        </div>
+
+    </div>
 
 
     <!-- Footer -->

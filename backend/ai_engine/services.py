@@ -16,7 +16,7 @@ from pathlib import Path
 import chess
 
 
-# ---------------------------------------------------------
+
 # PROJECT PATH
 # ---------------------------------------------------------
 
@@ -125,6 +125,7 @@ def _parse_history(history_uci):
             raise ValueError(
                 "Every history move must be a UCI string."
             )
+
 
         try:
             move = chess.Move.from_uci(uci)

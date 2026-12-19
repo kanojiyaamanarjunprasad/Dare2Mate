@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const API_BASE_URL = "http://127.0.0.1:8000/api";
     const TOKEN_KEY = "dare2mate_token";
     const IST_TIME_ZONE = "Asia/Kolkata";
+    const LICHESS_PROFILE_URL = "https://lichess.org/@/AK_314285714";
 
     const token = localStorage.getItem(TOKEN_KEY);
 
@@ -31,6 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
         profileUsername: document.getElementById("profileUsername"),
         profileJoinDate: document.getElementById("profileJoinDate"),
         ownerChallengeStatus: document.getElementById("ownerChallengeStatus"),
+        ownerLichessProfileLink: document.getElementById("ownerLichessProfileLink"),
 
         totalGames: document.getElementById("totalGames"),
         totalWins: document.getElementById("totalWins"),
@@ -272,7 +274,11 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             const challengeUnlocked =
-                Boolean(profile.owner_challenge_unlocked);
+                profile.owner_challenge_unlocked === true;
+
+            // =====================================
+            // OWNER CHALLENGE STATUS
+            // =====================================
 
             if (elements.ownerChallengeStatus) {
 
@@ -291,6 +297,42 @@ document.addEventListener("DOMContentLoaded", () => {
                     elements.ownerChallengeStatus.classList.remove("unlocked");
                 }
             }
+
+            // =====================================
+            // OWNER LICHESS PROFILE LINK
+            // Show only when owner challenge is unlocked.
+            // =====================================
+
+            if (elements.ownerLichessProfileLink) {
+
+                const ownerLink = elements.ownerLichessProfileLink;
+
+                ownerLink.href = LICHESS_PROFILE_URL;
+                ownerLink.target = "_blank";
+                ownerLink.rel = "noopener noreferrer";
+
+                if (challengeUnlocked) {
+
+                    // Make the link visible.
+                    ownerLink.hidden = false;
+                    ownerLink.removeAttribute("hidden");
+                    ownerLink.style.display = "inline-flex";
+
+                    ownerLink.setAttribute("aria-hidden", "false");
+
+                } else {
+
+                    // Hide the link while the challenge is locked.
+                    ownerLink.hidden = true;
+                    ownerLink.style.display = "none";
+
+                    ownerLink.setAttribute("aria-hidden", "true");
+                }
+            }
+
+            // =====================================
+            // WIN STREAK STATISTICS
+            // =====================================
 
             setText(
                 elements.currentWinStreak,
@@ -313,6 +355,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (elements.profileDisplayName) {
                 elements.profileDisplayName.textContent = "Unable to load profile";
+            }
+
+            // Never expose the owner profile link if profile loading fails.
+            if (elements.ownerLichessProfileLink) {
+                elements.ownerLichessProfileLink.hidden = true;
+                elements.ownerLichessProfileLink.style.display = "none";
+                elements.ownerLichessProfileLink.setAttribute(
+                    "aria-hidden",
+                    "true"
+                );
             }
 
             throw error;
@@ -381,15 +433,13 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             if (elements.gameHistoryBody) {
+
                 elements.gameHistoryBody.replaceChildren(
-                    createElement(
-                        "tr",
-                        "",
-                        ""
-                    )
+                    createElement("tr", "", "")
                 );
 
                 const row = elements.gameHistoryBody.firstElementChild;
+
                 const cell = createElement(
                     "td",
                     "empty-history",
@@ -531,6 +581,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!filteredGames.length) {
 
             const row = document.createElement("tr");
+
             const cell = createElement(
                 "td",
                 "empty-history",
@@ -547,6 +598,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const startIndex = (currentPage - 1) * PAGE_SIZE;
+
         const pageGames = filteredGames.slice(
             startIndex,
             startIndex + PAGE_SIZE
@@ -587,7 +639,9 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             const resultCell = document.createElement("td");
+
             resultCell.appendChild(createResultBadge(game.result));
+
             row.appendChild(resultCell);
 
             row.appendChild(
@@ -598,9 +652,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 )
             );
 
-            const dateCell = document.createElement(
-                "td"
-            );
+            const dateCell = document.createElement("td");
 
             dateCell.className = "history-date";
             dateCell.textContent = formatISTDateTime(dateValue);
@@ -741,13 +793,19 @@ document.addEventListener("DOMContentLoaded", () => {
                     : "Dare2Mate AI"
             ],
             ["Player Color", game.player_color],
-            ["Time Control", game.time_control_minutes
-                ? `${game.time_control_minutes} + 0`
-                : "Not available"],
+            [
+                "Time Control",
+                game.time_control_minutes
+                    ? `${game.time_control_minutes} + 0`
+                    : "Not available"
+            ],
             ["Result", game.result],
             ["Status", game.status],
             ["End Reason", game.end_reason],
-            ["Started", formatISTDateTime(game.started_at || game.created_at)],
+            [
+                "Started",
+                formatISTDateTime(game.started_at || game.created_at)
+            ],
             ["Completed", formatISTDateTime(game.completed_at)]
         ];
 

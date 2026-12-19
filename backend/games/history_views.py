@@ -145,3 +145,4 @@ class AdminGameDetailView(generics.RetrieveAPIView):
             .select_related("player")
             .prefetch_related("moves")
         )
+    

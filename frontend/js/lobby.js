@@ -95,6 +95,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
+       OWNER CHALLENGE ELEMENTS
+    ===================================== */
+
+    const streakProgressCount =
+        document.getElementById("streakProgressCount");
+
+    const streakProgressMessage =
+        document.getElementById("streakProgressMessage");
+
+    const streakSteps =
+        document.querySelectorAll("#streakSteps .streak-step");
+
+    const resultStreakProgressCount =
+        document.getElementById("resultStreakProgressCount");
+
+    const resultStreakProgressMessage =
+        document.getElementById("resultStreakProgressMessage");
+
+    const resultStreakSteps =
+        document.querySelectorAll("#resultStreakSteps .streak-step");
+
+    const ownerChallengePopup =
+        document.getElementById("ownerChallengeModal");
+
+    const ownerChallengeClose =
+        document.getElementById("closeOwnerChallengeModal");
+
+    const ownerChallengeContinue =
+        document.getElementById("ownerChallengeContinueButton");
+
+
+    /* =====================================
        REQUIRED ELEMENT CHECK
     ===================================== */
 
@@ -185,6 +217,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let reviewModeMessage = null;
 
+    let currentUserProfile = null;
+
+    let ownerChallengePopupShown = false;
+
 
     /* =====================================
        CHESS PIECES
@@ -214,6 +250,185 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
+       OWNER CHALLENGE PROGRESS
+    ===================================== */
+
+    function updateOwnerChallengeProgress(profile) {
+
+        if (!profile) return;
+
+        const streak = Math.min(
+            5,
+            Math.max(0, Number(profile.current_win_streak) || 0)
+        );
+
+        const unlocked = Boolean(profile.owner_challenge_unlocked);
+
+        const countText = unlocked
+            ? "Unlocked!"
+            : `${streak} / 5 wins`;
+
+        const remaining = Math.max(0, 5 - streak);
+
+        const message = unlocked
+            ? "Congratulations! You have unlocked the chance to challenge the owner."
+            : `${remaining} more consecutive ${remaining === 1 ? "win" : "wins"} to unlock the owner challenge. A loss or draw resets your streak.`;
+
+
+        function updateTracker(
+            countElement,
+            messageElement,
+            steps
+        ) {
+
+            if (countElement) {
+                countElement.textContent = countText;
+            }
+
+            if (messageElement) {
+                messageElement.textContent = message;
+            }
+
+            steps.forEach((step, index) => {
+
+                const milestone = Number(
+                    step.dataset.streakStep || index + 1
+                );
+
+                const completed =
+                    unlocked || streak >= milestone;
+
+                step.classList.toggle(
+                    "completed",
+                    completed
+                );
+
+                const icon = step.querySelector(
+                    ".streak-step-icon"
+                );
+
+                if (icon) {
+                    icon.textContent = completed
+                        ? "✓"
+                        : String(milestone);
+                }
+
+                step.setAttribute(
+                    "aria-label",
+                    completed
+                        ? `Win ${milestone} completed`
+                        : `Win ${milestone} not completed`
+                );
+            });
+        }
+
+
+        /* Main lobby tracker */
+
+        updateTracker(
+            streakProgressCount,
+            streakProgressMessage,
+            streakSteps
+        );
+
+
+        /* Game result tracker */
+
+        updateTracker(
+            resultStreakProgressCount,
+            resultStreakProgressMessage,
+            resultStreakSteps
+        );
+    }
+
+
+    /* =====================================
+       SHOW OWNER CHALLENGE POPUP
+    ===================================== */
+
+    function showOwnerChallengePopup() {
+
+        if (
+            !ownerChallengePopup ||
+            ownerChallengePopupShown
+        ) {
+            return;
+        }
+
+        ownerChallengePopupShown = true;
+
+        ownerChallengePopup.hidden = false;
+
+        ownerChallengePopup.setAttribute(
+            "aria-hidden",
+            "false"
+        );
+    }
+
+
+    /* =====================================
+       CLOSE OWNER CHALLENGE POPUP
+    ===================================== */
+
+    function closeOwnerChallengePopup() {
+
+        if (!ownerChallengePopup) return;
+
+        ownerChallengePopup.hidden = true;
+
+        ownerChallengePopup.setAttribute(
+            "aria-hidden",
+            "true"
+        );
+    }
+
+
+    /* =====================================
+       REFRESH OWNER CHALLENGE PROGRESS
+    ===================================== */
+
+    async function refreshOwnerChallengeProgress() {
+
+        try {
+
+            const previousUnlocked = Boolean(
+                currentUserProfile &&
+                currentUserProfile.owner_challenge_unlocked
+            );
+
+
+            // Fetch the latest profile after the game ends.
+            const updatedProfile = await getUserProfile();
+
+            currentUserProfile = updatedProfile;
+
+
+            // Update both streak trackers.
+            updateOwnerChallengeProgress(updatedProfile);
+
+
+            // Detect the moment the player unlocks the challenge.
+            const newlyUnlocked = (
+                !previousUnlocked &&
+                Boolean(updatedProfile.owner_challenge_unlocked)
+            );
+
+
+            if (newlyUnlocked) {
+                showOwnerChallengePopup();
+            }
+
+        } catch (error) {
+
+            console.error(
+                "Owner challenge progress refresh error:",
+                error
+            );
+        }
+    }
+
+
+    /* =====================================
        LOAD USER PROFILE
     ===================================== */
 
@@ -222,6 +437,10 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
 
             const profile = await getUserProfile();
+
+            currentUserProfile = profile;
+
+            updateOwnerChallengeProgress(profile);
 
             const username = profile.username || "Player";
 
@@ -238,11 +457,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } catch (error) {
 
-            console.error("Profile loading error:", error);
+            console.error(
+                "Profile loading error:",
+                error
+            );
 
-            localStorage.removeItem("dare2mate_token");
+            localStorage.removeItem(
+                "dare2mate_token"
+            );
 
-            sessionStorage.removeItem("dare2mate_username");
+            sessionStorage.removeItem(
+                "dare2mate_username"
+            );
 
             window.location.href = "index.html";
         }
@@ -674,7 +900,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } catch (error) {
 
-            console.error("Game creation error:", error);
+            console.error(
+                "Game creation error:",
+                error
+            );
 
             setupMessage.textContent = error.message;
 
@@ -1782,50 +2011,27 @@ document.addEventListener("DOMContentLoaded", () => {
         if (reviewPly <= 0) return;
 
 
-        const record =
+        const reviewedMove =
             moveRecords[reviewPly - 1];
 
-        if (!record) return;
+        if (!reviewedMove) return;
 
 
-        const moveNumber =
-            Number(record.move_number) ||
-            Math.floor(record.originalIndex / 2) + 1;
+        const moveButtons =
+            moveHistory.querySelectorAll(
+                ".move-item button"
+            );
 
 
-        const rows =
-            moveHistory.querySelectorAll(".move-item");
+        moveButtons.forEach(button => {
 
+            if (
+                button.textContent === reviewedMove.san
+            ) {
 
-        rows.forEach(row => {
-
-            const numberText =
-                row.querySelector("span")?.textContent;
-
-
-            if (numberText === `${moveNumber}.`) {
-
-                const buttons =
-                    row.querySelectorAll("button");
-
-
-                const mover =
-                    String(record.mover || "").toUpperCase();
-
-
-                const buttonIndex =
-                    mover.includes("BLACK") ||
-                    mover === "B"
-                        ? 1
-                        : 0;
-
-
-                if (buttons[buttonIndex]) {
-
-                    buttons[buttonIndex].classList.add(
-                        "review-active"
-                    );
-                }
+                button.classList.add(
+                    "review-active"
+                );
             }
         });
     }
@@ -1837,16 +2043,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function updateGameStatus(game) {
 
-        if (!game) return;
+        if (!game || !chess) return;
 
 
         if (!isActiveGame(game)) {
 
             gameStatus.textContent =
                 "Game completed";
-
-            gameMessage.textContent =
-                "This game has ended.";
 
             return;
         }
@@ -1955,6 +2158,11 @@ document.addEventListener("DOMContentLoaded", () => {
             title,
             message
         );
+
+
+        // The server updates the win streak when it completes the game.
+        // Reload the authenticated profile to display the saved streak.
+        refreshOwnerChallengeProgress();
     }
 
 
@@ -2192,6 +2400,50 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Resign Game";
         }
     }
+
+
+    /* =====================================
+       OWNER CHALLENGE POPUP EVENTS
+    ===================================== */
+
+    if (ownerChallengeClose) {
+        ownerChallengeClose.addEventListener(
+            "click",
+            closeOwnerChallengePopup
+        );
+    }
+
+    if (ownerChallengeContinue) {
+        ownerChallengeContinue.addEventListener(
+            "click",
+            closeOwnerChallengePopup
+        );
+    }
+
+    if (ownerChallengePopup) {
+        ownerChallengePopup.addEventListener(
+            "click",
+            (event) => {
+
+                if (event.target === ownerChallengePopup) {
+                    closeOwnerChallengePopup();
+                }
+
+            }
+        );
+    }
+
+    document.addEventListener("keydown", event => {
+
+        if (
+            event.key === "Escape" &&
+            ownerChallengePopup &&
+            !ownerChallengePopup.hidden
+        ) {
+            closeOwnerChallengePopup();
+        }
+
+    });
 
 
     /* =====================================

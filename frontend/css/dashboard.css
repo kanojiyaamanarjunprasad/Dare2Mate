@@ -53,7 +53,6 @@
     line-height: 1.6;
 }
 
-
 /* =========================================
    PROFILE CARD
 ========================================= */
@@ -120,6 +119,7 @@
     font-size: 12px;
     font-weight: 700;
     text-align: center;
+    white-space: nowrap;
 }
 
 .challenge-status.unlocked {
@@ -128,6 +128,44 @@
     background: rgba(240, 217, 181, 0.10);
 }
 
+/* =========================================
+   OWNER CHALLENGE LICHESS PROFILE LINK
+========================================= */
+
+.profile-challenge-information {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.owner-lichess-profile-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #F0D9B5;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    cursor: pointer;
+}
+
+/* Explicitly hide the link when the challenge is locked. */
+.owner-lichess-profile-link[hidden] {
+    display: none !important;
+}
+
+/* Explicitly display the link when the challenge is unlocked. */
+.owner-lichess-profile-link:not([hidden]) {
+    display: inline-flex !important;
+}
+
+.owner-lichess-profile-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
 
 /* =========================================
    SECTION HEADINGS
@@ -159,7 +197,6 @@
     line-height: 1.5;
 }
 
-
 /* =========================================
    STATISTICS
 ========================================= */
@@ -180,8 +217,7 @@
     background: #454545;
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 13px;
-    transition: border-color 0.2s ease,
-                transform 0.2s ease;
+    transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .stat-card:hover {
@@ -201,7 +237,6 @@
     font-size: 29px;
     font-variant-numeric: tabular-nums;
 }
-
 
 /* =========================================
    GAME HISTORY FILTERS
@@ -246,7 +281,6 @@
 .filter-group select:focus {
     border-color: #F0D9B5;
 }
-
 
 /* =========================================
    GAME HISTORY TABLE
@@ -355,7 +389,6 @@
     background: rgba(240, 217, 181, 0.10);
 }
 
-
 /* =========================================
    HISTORY PAGINATION
 ========================================= */
@@ -376,7 +409,6 @@
 .history-pagination button {
     min-width: 100px;
 }
-
 
 /* =========================================
    DASHBOARD NOTIFICATIONS
@@ -480,7 +512,6 @@
     color: #F0D9B5;
     border-color: #F0D9B5;
 }
-
 
 /* =========================================
    GAME DETAILS MODAL
@@ -604,7 +635,6 @@
     margin-top: 12px;
 }
 
-
 /* =========================================
    GENERAL MESSAGES
 ========================================= */
@@ -620,7 +650,6 @@
     color: #ff8585;
 }
 
-
 /* =========================================
    RESPONSIVE DESIGN
 ========================================= */
@@ -635,7 +664,7 @@
         flex-wrap: wrap;
     }
 
-    .challenge-status {
+    .profile-challenge-information {
         margin-left: auto;
     }
 }
@@ -681,9 +710,19 @@
         font-size: 19px;
     }
 
+    .profile-challenge-information {
+        align-items: flex-start;
+        width: 100%;
+        margin: 12px 0 0;
+    }
+
     .challenge-status {
         width: 100%;
-        margin-left: 0;
+        white-space: normal;
+    }
+
+    .owner-lichess-profile-link {
+        font-size: 13px;
     }
 
     .statistics-grid {
@@ -743,7 +782,6 @@
     }
 }
 
-
 /* =========================================
    ACCESSIBILITY
 ========================================= */
@@ -752,4 +790,3 @@ button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
-
