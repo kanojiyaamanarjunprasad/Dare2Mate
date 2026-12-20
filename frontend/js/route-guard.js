@@ -1,4 +1,3 @@
-
 /* =========================================
    DARE2MATE - ROLE-BASED PAGE ACCESS GUARD
    ========================================= */
@@ -6,6 +5,10 @@
 document.addEventListener("DOMContentLoaded", async () => {
 
     const token = localStorage.getItem("dare2mate_token");
+    const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+    const API_BASE_URL = isLocal
+        ? "http://127.0.0.1:8000/api"
+        : "https://dare2mate.onrender.com/api";
 
     const page = window.location.pathname
         .split("/")
@@ -34,7 +37,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     try {
 
         const response = await fetch(
-            "http://127.0.0.1:8000/api/accounts/profile/",
+            `${API_BASE_URL}/accounts/profile/`,
             {
                 method: "GET",
                 headers: {

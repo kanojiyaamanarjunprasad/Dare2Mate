@@ -4,7 +4,9 @@
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
-    const API_BASE_URL = "http://127.0.0.1:8000/api";
+    const API_BASE_URL = ["localhost", "127.0.0.1"].includes(window.location.hostname)
+    ? "http://127.0.0.1:8000/api"
+    : "https://dare2mate.onrender.com/api";
 
     const notificationButton = document.getElementById("notificationButton");
     const notificationPanel = document.getElementById("notificationPanel");
