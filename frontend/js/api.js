@@ -3,8 +3,11 @@
    DARE2MATE - BACKEND API CONNECTION
    ========================================= */
 
-const API_BASE_URL = "http://127.0.0.1:8000/api";
-
+const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+const API_BASE_URL = isLocal
+    ? "http://127.0.0.1:8000/api"
+    : "https://dare2mate.onrender.com/api";
+    
 const API = {
     // Account endpoints
     register: `${API_BASE_URL}/accounts/register/`,
