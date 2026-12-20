@@ -1,6 +1,6 @@
-
 import os
 from pathlib import Path
+import dj_database_url
 
 
 # Project paths
@@ -9,24 +9,40 @@ PROJECT_ROOT = BASE_DIR.parent
 
 
 # Security settings
+# Supports both DJANGO_SECRET_KEY / DJANGO_DEBUG and Render's standard SECRET_KEY / DEBUG
 SECRET_KEY = os.environ.get(
     "DJANGO_SECRET_KEY",
-    "django-insecure-development-key-change-before-deployment",
+    os.environ.get(
+        "SECRET_KEY",
+        "django-insecure-development-key-change-before-deployment",
+    ),
 )
 
-DEBUG = os.environ.get("DJANGO_DEBUG", "True").lower() == "true"
+DEBUG = (
+    os.environ.get("DJANGO_DEBUG", os.environ.get("DEBUG", "True")).lower()
+    == "true"
+)
 
 ALLOWED_HOSTS = [
-    "localhost",
-    "127.0.0.1",
+    host.strip()
+    for host in os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+    if host.strip()
 ]
+
+RENDER_EXTERNAL_HOSTNAME = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 
 
 # CORS settings
-# Allow the local frontend to communicate with Django.
+# Locally allows Live Server; in production, set CORS_ALLOWED_ORIGINS on Render
 CORS_ALLOWED_ORIGINS = [
-    "http://127.0.0.1:5500",
-    "http://localhost:5500",
+    origin.strip()
+    for origin in os.environ.get(
+        "CORS_ALLOWED_ORIGINS",
+        "http://127.0.0.1:5500,http://localhost:5500",
+    ).split(",")
+    if origin.strip()
 ]
 
 
@@ -55,6 +71,7 @@ INSTALLED_APPS = [
 # Middleware
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -88,12 +105,13 @@ TEMPLATES = [
 WSGI_APPLICATION = "config.wsgi.application"
 
 
-# SQLite database
+# Database
+# Uses Neon PostgreSQL when DATABASE_URL is set on Render; falls back to SQLite locally
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
+    "default": dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=600,
+    )
 }
 
 
@@ -157,7 +175,8 @@ USE_TZ = True
 
 
 # Static files
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 
 # Email notifications (Gmail SMTP SSL)

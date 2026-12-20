@@ -1,0 +1,12 @@
+Django
+djangorestframework
+django-cors-headers
+gunicorn
+whitenoise
+dj-database-url
+psycopg[binary]
+numpy
+pandas
+python-chess
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
