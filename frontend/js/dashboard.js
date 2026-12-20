@@ -7,7 +7,10 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const API_BASE_URL = "http://127.0.0.1:8000/api";
+    const API_BASE_URL = ["localhost", "127.0.0.1"].includes(window.location.hostname)
+    ? "http://127.0.0.1:8000/api"
+    : "https://dare2mate.onrender.com/api";
+    
     const TOKEN_KEY = "dare2mate_token";
     const IST_TIME_ZONE = "Asia/Kolkata";
     const LICHESS_PROFILE_URL = "https://lichess.org/@/AK_314285714";
