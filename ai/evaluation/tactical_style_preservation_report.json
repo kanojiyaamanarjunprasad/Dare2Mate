@@ -1,0 +1,28 @@
+{
+    "evaluated_positions": 300,
+    "original_cnn": {
+        "historical_top1_matches": 145,
+        "historical_top1_accuracy_percent": 48.33,
+        "average_immediate_material_risk": 1.2,
+        "high_risk_positions": 52
+    },
+    "tactically_adjusted_cnn": {
+        "historical_top1_matches": 160,
+        "historical_top1_accuracy_percent": 53.33,
+        "average_immediate_material_risk": 0.32,
+        "high_risk_positions": 12
+    },
+    "style_preservation": {
+        "top_moves_changed": 58,
+        "top_moves_unchanged": 242,
+        "historical_imitation_improved": 17,
+        "historical_imitation_reduced": 2,
+        "historical_imitation_unchanged": 281
+    },
+    "tactical_effect": {
+        "average_material_risk_reduction": 0.88,
+        "changed_moves_with_lower_risk": 58,
+        "changed_moves_without_lower_risk": 0
+    },
+    "interpretation": "Historical top-1 agreement measures imitation of the actual move in the sampled games, not objective chess strength. The sample includes positions from the complete PGN dataset and is not an independent held-out evaluation."
+}

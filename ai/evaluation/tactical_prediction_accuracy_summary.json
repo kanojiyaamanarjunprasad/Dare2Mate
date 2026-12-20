@@ -1,0 +1,68 @@
+{
+    "project": "Dare2Mate",
+    "experiment": "Original History CNN vs Experiment 1 Recovery with incremental tactical-risk adjustment",
+    "checkpoint": "ai\\training\\checkpoints\\best_model_history_finetune_exp1_recovery.pth",
+    "dataset": "lichess_AK_314285714_2026-12-06 (1).pgn",
+    "sampling": {
+        "sample_size_requested": 300,
+        "random_seed": 42,
+        "selected_positions": 300,
+        "evaluated_positions": 300,
+        "skipped_positions": 0
+    },
+    "target_coverage": {
+        "represented_targets": 300,
+        "unrepresented_targets": 0,
+        "coverage_percent": 100.0
+    },
+    "original_cnn_accuracy": {
+        "top_1_correct": 145,
+        "top_1_percent": 48.33,
+        "top_3_correct": 213,
+        "top_3_percent": 71.0,
+        "top_5_correct": 238,
+        "top_5_percent": 79.33
+    },
+    "adjusted_cnn_accuracy": {
+        "top_1_correct": 156,
+        "top_1_percent": 52.0,
+        "top_3_correct": 221,
+        "top_3_percent": 73.67,
+        "top_5_correct": 248,
+        "top_5_percent": 82.67
+    },
+    "accuracy_difference_percentage_points": {
+        "top_1": 3.67,
+        "top_3": 2.67,
+        "top_5": 3.34
+    },
+    "adjusted_actual_move_retention": {
+        "actual_moves_in_adjusted_top5": 248,
+        "percentage": 82.67
+    },
+    "incremental_tactical_risk": {
+        "original_average": 0.66,
+        "adjusted_average": 0.1133,
+        "average_risk_reduction": 0.5467,
+        "original_high_risk_positions": 31,
+        "adjusted_high_risk_positions": 4,
+        "high_risk_threshold": 3.0
+    },
+    "ranking_changes": {
+        "positions_where_top_move_changed": 40,
+        "positions_where_risk_decreased": 40,
+        "risk_weight": 0.7
+    },
+    "notes": [
+        "Both rankings use the same Experiment 1 Recovery checkpoint.",
+        "Original ranking uses the model style score.",
+        "Adjusted ranking uses the existing incremental tactical-risk adjustment.",
+        "Only the user's historical moves are used as target labels.",
+        "Opponent moves are used only as board and history context.",
+        "Only legal moves returned by the prediction system are ranked.",
+        "Unrepresented actual moves count as incorrect.",
+        "Tactical risk is an approximate one-reply material-risk estimate.",
+        "This experiment does not measure objective chess strength.",
+        "The sample is reproducible using the fixed random seed."
+    ]
+}

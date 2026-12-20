@@ -35,6 +35,7 @@ class ChessGame(models.Model):
         LOSS = "LOSS", "Loss"
         DRAW = "DRAW", "Draw"
 
+
     class EndReason(models.TextChoices):
         CHECKMATE = "CHECKMATE", "Checkmate"
         RESIGNATION = "RESIGNATION", "Resignation"
@@ -49,6 +50,7 @@ class ChessGame(models.Model):
         FIFTY_MOVE_RULE = "FIFTY_MOVE_RULE", "Fifty-move rule"
         ABANDONED = "ABANDONED", "Abandoned"
         OTHER = "OTHER", "Other"
+
 
     player = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -4447,6 +4449,7 @@ body:has(.lobby-container) {
     font-variant-numeric: tabular-nums;
 }
 
+
 .chess-clock.active {
     color: #ffffff;
     border-color: #ffffff;
@@ -4457,8 +4460,8 @@ body:has(.lobby-container) {
     border-color: var(--danger);
 }
 
-/* Chessboard */
 
+/* Chessboard */
 .chess-board {
     display: grid;
     grid-template-columns: repeat(8, minmax(0, 1fr));
@@ -4485,8 +4488,8 @@ body:has(.lobby-container) {
     line-height: 1;
 }
 
-/* Traditional chessboard colours from reference image */
 
+/* Traditional chessboard colours from reference image */
 .chess-square.light {
     background: #F0D9B5 !important;
 }
@@ -4495,14 +4498,14 @@ body:has(.lobby-container) {
     background: #B58863 !important;
 }
 
-/* Selected square */
 
+/* Selected square */
 .chess-square.selected {
     background: #C8D36B !important;
 }
 
-/* Legal move indicator */
 
+/* Legal move indicator */
 .chess-square.legal-target::after {
     content: "";
     position: absolute;
@@ -4513,6 +4516,7 @@ body:has(.lobby-container) {
     pointer-events: none;
 }
 
+
 .chess-square.legal-capture::after {
     content: "";
     position: absolute;
@@ -4522,11 +4526,12 @@ body:has(.lobby-container) {
     pointer-events: none;
 }
 
-/* Last move highlight */
 
+/* Last move highlight */
 .chess-square.last-move {
     background: #C8D36B !important;
 }
+
 
 .chess-square:focus-visible {
     outline: 3px solid #ffffff;
@@ -4539,6 +4544,7 @@ body:has(.lobby-container) {
     z-index: 1;
     pointer-events: none;
 }
+
 
 .chess-piece.white-piece {
     color: #ffffff;
@@ -4555,7 +4561,6 @@ body:has(.lobby-container) {
 }
 
 /* Sidebar */
-
 .game-sidebar {
     display: flex;
     flex-direction: column;
@@ -4589,8 +4594,8 @@ body:has(.lobby-container) {
     margin-bottom: 12px;
 }
 
-/* Move navigation */
 
+/* Move navigation */
 .move-navigation {
     display: flex;
     align-items: center;
@@ -4642,6 +4647,7 @@ body:has(.lobby-container) {
     font-size: 12px;
 }
 
+
 .move-item {
     display: grid;
     grid-template-columns: 35px 1fr;
@@ -4653,22 +4659,27 @@ body:has(.lobby-container) {
     font-size: 12px;
 }
 
+
 .move-item:nth-child(even) {
     background: #12100E;
 }
+
 
 .move-item > span:first-child {
     color: var(--lobby-muted);
 }
 
+
 .move-item strong {
     font-weight: 600;
 }
+
 
 .move-item.review-active {
     background: rgba(200, 211, 107, 0.17);
     outline: 1px solid #C8D36B;
 }
+
 
 .move-item button {
     border: none;
@@ -4680,17 +4691,19 @@ body:has(.lobby-container) {
     cursor: pointer;
 }
 
+
 .move-item button:hover {
     background: #12100E;
 }
+
 
 .move-item button.review-active {
     color: #ffffff;
     background: rgba(200, 211, 107, 0.12);
 }
 
-/* Game actions */
 
+/* Game actions */
 .game-actions {
     display: flex;
     flex-direction: column;
@@ -4707,8 +4720,8 @@ body:has(.lobby-container) {
     border-color: rgba(255, 133, 133, 0.35);
 }
 
-/* History review indicator */
 
+/* History review indicator */
 .review-mode-message {
     padding: 8px 10px;
     margin-bottom: 8px;
@@ -4718,8 +4731,8 @@ body:has(.lobby-container) {
     font-size: 11px;
 }
 
-/* Game result */
 
+/* Game result */
 .game-result {
     display: flex;
     justify-content: center;

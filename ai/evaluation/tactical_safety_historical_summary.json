@@ -1,0 +1,13 @@
+{
+    "selected_positions": 300,
+    "evaluated_positions": 300,
+    "original_average_immediate_material_risk": 1.2,
+    "adjusted_average_immediate_material_risk": 0.32,
+    "average_risk_difference": 0.88,
+    "positions_where_top_move_changed": 58,
+    "positions_where_risk_decreased": 58,
+    "original_high_risk_positions_3_or_more": 52,
+    "adjusted_high_risk_positions_3_or_more": 12,
+    "risk_weight": 0.7,
+    "interpretation": "This report compares immediate material risk of the original CNN top move and the tactically adjusted top move. It does not measure playing strength, deeper tactical safety, or game outcomes."
+}

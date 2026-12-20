@@ -1,0 +1,174 @@
+{
+    "experiment": "Statistical reliability analysis of held-out tactical-risk adjustment",
+    "input_csv": "ai\\evaluation\\heldout_tactical_prediction_comparison.csv",
+    "total_positions": 3956,
+    "distinct_games": 121,
+    "paired_tests": {
+        "top_1": {
+            "original_wrong_adjusted_correct": 78,
+            "original_correct_adjusted_wrong": 23,
+            "discordant_positions": 101,
+            "exact_mcnemar_p_value": 3.552056811614334e-08,
+            "original_accuracy_percent": 32.76,
+            "adjusted_accuracy_percent": 34.15,
+            "difference_percentage_points": 1.39,
+            "game_cluster_bootstrap": {
+                "games": 121,
+                "bootstrap_replicates": 10000,
+                "confidence_level": "95%",
+                "difference_percentage_points": 1.39,
+                "confidence_interval_lower": 0.901,
+                "confidence_interval_upper": 1.873,
+                "interpretation": "The interval is entirely above zero."
+            }
+        },
+        "top_3": {
+            "original_wrong_adjusted_correct": 132,
+            "original_correct_adjusted_wrong": 31,
+            "discordant_positions": 163,
+            "exact_mcnemar_p_value": 4.844943911753934e-16,
+            "original_accuracy_percent": 51.87,
+            "adjusted_accuracy_percent": 54.42,
+            "difference_percentage_points": 2.55,
+            "game_cluster_bootstrap": {
+                "games": 121,
+                "bootstrap_replicates": 10000,
+                "confidence_level": "95%",
+                "difference_percentage_points": 2.552,
+                "confidence_interval_lower": 1.886,
+                "confidence_interval_upper": 3.25,
+                "interpretation": "The interval is entirely above zero."
+            }
+        },
+        "top_5": {
+            "original_wrong_adjusted_correct": 128,
+            "original_correct_adjusted_wrong": 36,
+            "discordant_positions": 164,
+            "exact_mcnemar_p_value": 2.7049216234163437e-13,
+            "original_accuracy_percent": 59.96,
+            "adjusted_accuracy_percent": 62.29,
+            "difference_percentage_points": 2.33,
+            "game_cluster_bootstrap": {
+                "games": 121,
+                "bootstrap_replicates": 10000,
+                "confidence_level": "95%",
+                "difference_percentage_points": 2.327,
+                "confidence_interval_lower": 1.725,
+                "confidence_interval_upper": 2.933,
+                "interpretation": "The interval is entirely above zero."
+            }
+        }
+    },
+    "accuracy_by_game_phase": {
+        "Endgame": {
+            "positions": 343,
+            "metrics": {
+                "top_1": {
+                    "original_percent": 24.78,
+                    "adjusted_percent": 24.2,
+                    "difference_percentage_points": -0.58
+                },
+                "top_3": {
+                    "original_percent": 48.4,
+                    "adjusted_percent": 51.02,
+                    "difference_percentage_points": 2.62
+                },
+                "top_5": {
+                    "original_percent": 60.93,
+                    "adjusted_percent": 62.1,
+                    "difference_percentage_points": 1.17
+                }
+            }
+        },
+        "Middlegame": {
+            "positions": 788,
+            "metrics": {
+                "top_1": {
+                    "original_percent": 17.01,
+                    "adjusted_percent": 19.42,
+                    "difference_percentage_points": 2.41
+                },
+                "top_3": {
+                    "original_percent": 35.15,
+                    "adjusted_percent": 37.94,
+                    "difference_percentage_points": 2.79
+                },
+                "top_5": {
+                    "original_percent": 44.04,
+                    "adjusted_percent": 47.34,
+                    "difference_percentage_points": 3.3
+                }
+            }
+        },
+        "Opening": {
+            "positions": 2825,
+            "metrics": {
+                "top_1": {
+                    "original_percent": 38.12,
+                    "adjusted_percent": 39.47,
+                    "difference_percentage_points": 1.35
+                },
+                "top_3": {
+                    "original_percent": 56.96,
+                    "adjusted_percent": 59.43,
+                    "difference_percentage_points": 2.48
+                },
+                "top_5": {
+                    "original_percent": 64.28,
+                    "adjusted_percent": 66.48,
+                    "difference_percentage_points": 2.19
+                }
+            }
+        }
+    },
+    "accuracy_by_player_color": {
+        "Black": {
+            "positions": 2031,
+            "metrics": {
+                "top_1": {
+                    "original_percent": 32.74,
+                    "adjusted_percent": 33.68,
+                    "difference_percentage_points": 0.94
+                },
+                "top_3": {
+                    "original_percent": 50.86,
+                    "adjusted_percent": 53.62,
+                    "difference_percentage_points": 2.76
+                },
+                "top_5": {
+                    "original_percent": 58.89,
+                    "adjusted_percent": 61.55,
+                    "difference_percentage_points": 2.66
+                }
+            }
+        },
+        "White": {
+            "positions": 1925,
+            "metrics": {
+                "top_1": {
+                    "original_percent": 32.78,
+                    "adjusted_percent": 34.65,
+                    "difference_percentage_points": 1.87
+                },
+                "top_3": {
+                    "original_percent": 52.94,
+                    "adjusted_percent": 55.27,
+                    "difference_percentage_points": 2.34
+                },
+                "top_5": {
+                    "original_percent": 61.09,
+                    "adjusted_percent": 63.06,
+                    "difference_percentage_points": 1.97
+                }
+            }
+        }
+    },
+    "method_notes": [
+        "McNemar tests compare paired position-level outcomes.",
+        "The exact McNemar test assumes independent pairs.",
+        "Positions within the same game may be correlated.",
+        "Game-cluster bootstrap resamples complete games.",
+        "Game phase is an approximate material-based classification.",
+        "This analysis does not measure objective chess strength."
+    ]
+}

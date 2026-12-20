@@ -1,0 +1,15 @@
+{
+    "games_read": 2443,
+    "eligible_user_moves_in_dataset": 72215,
+    "sampled_user_moves": 2000,
+    "sample_average_immediate_risk": 0.516,
+    "moves_with_estimated_risk_3_or_more": 170,
+    "user_capture_moves": 509,
+    "opponent_actually_captured_moved_piece": 251,
+    "captured_moved_piece_and_user_recaptured_attacker": 89,
+    "captured_moved_piece_not_recaptured_in_next_reply": 162,
+    "equal_or_favourable_immediate_exchange": 82,
+    "unfavourable_immediate_exchange": 169,
+    "average_net_exchange_material_loss_when_moved_piece_captured": 1.8406,
+    "interpretation": "The analysis samples positions across the complete PGN. It measures only the immediate capture and the user's next actual recapture on the same square. It does not evaluate later tactical compensation, checkmate threats, positional compensation, or objective sacrifice quality. A move not recaptured immediately is not automatically a blunder."
+}

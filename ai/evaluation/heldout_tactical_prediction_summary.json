@@ -1,0 +1,65 @@
+{
+    "project": "Dare2Mate",
+    "experiment": "Full held-out test set: original History CNN versus incremental tactical-risk adjustment",
+    "checkpoint": "ai\\training\\checkpoints\\best_model_history_finetune_exp1_recovery.pth",
+    "dataset": {
+        "test_csv": "ai\\dataset\\processed\\test.csv",
+        "history_features": "ai\\dataset\\features\\test_history_features.npz",
+        "total_positions": 3956,
+        "evaluated_positions": 3956,
+        "skipped_positions": 0
+    },
+    "target_coverage": {
+        "represented_targets": 3954,
+        "unrepresented_targets": 2,
+        "coverage_percent": 99.95
+    },
+    "original_cnn_accuracy": {
+        "top_1_correct": 1296,
+        "top_1_percent": 32.76,
+        "top_3_correct": 2052,
+        "top_3_percent": 51.87,
+        "top_5_correct": 2372,
+        "top_5_percent": 59.96
+    },
+    "adjusted_cnn_accuracy": {
+        "top_1_correct": 1351,
+        "top_1_percent": 34.15,
+        "top_3_correct": 2153,
+        "top_3_percent": 54.42,
+        "top_5_correct": 2464,
+        "top_5_percent": 62.29
+    },
+    "accuracy_difference_percentage_points": {
+        "top_1": 1.39,
+        "top_3": 2.55,
+        "top_5": 2.33
+    },
+    "incremental_tactical_risk": {
+        "original_average": 0.7055,
+        "adjusted_average": 0.0966,
+        "average_risk_reduction": 0.6089,
+        "original_high_risk_positions": 469,
+        "adjusted_high_risk_positions": 53,
+        "high_risk_threshold": 3.0
+    },
+    "ranking_changes": {
+        "positions_where_top_move_changed": 566,
+        "positions_where_risk_decreased": 566,
+        "risk_weight": 0.7
+    },
+    "notes": [
+        "All positions come from the held-out test CSV.",
+        "Precomputed 26-channel history features were used.",
+        "No history was reconstructed or zero-padded.",
+        "Both rankings use the same Experiment 1 Recovery checkpoint.",
+        "Original ranking uses CNN log probability.",
+        "Adjusted ranking uses CNN log probability minus the existing tactical penalty.",
+        "Only legal moves represented by model classes were ranked.",
+        "Unrepresented target moves count as incorrect.",
+        "Only the user's historical moves are target labels.",
+        "Opponent moves are context only.",
+        "Tactical risk is a limited one-reply material-risk estimate.",
+        "This experiment does not measure objective chess strength."
+    ]
+}
