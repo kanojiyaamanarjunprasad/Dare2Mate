@@ -1,4 +1,3 @@
-
 /* =========================================
    DARE2MATE - BACKEND API CONNECTION
    ========================================= */
@@ -62,16 +61,21 @@ function getAuthToken() {
    GENERIC API REQUEST
    ========================================= */
 
-async function apiRequest(url, options = {}) {
+async function apiRequest(url, options = {}, includeAuth = true) { // <-- CHANGED: Added includeAuth = true
 
-    const token = getAuthToken();
+    const token = includeAuth ? getAuthToken() : null; // <-- CHANGED: Only read token when includeAuth is true
 
     const headers = {
         "Content-Type": "application/json",
         ...(options.headers || {})
     };
 
-    if (token && !headers.Authorization) {
+    if (
+        token &&
+        token !== "null" &&       // <-- ADDED: Guard against literal "null"
+        token !== "undefined" &&  // <-- ADDED: Guard against literal "undefined"
+        !headers.Authorization
+    ) {
         headers.Authorization = `Token ${token}`;
     }
 
@@ -92,6 +96,11 @@ async function apiRequest(url, options = {}) {
     const data = await response.json().catch(() => ({}));
 
     if (!response.ok) {
+
+        if (response.status === 401 && includeAuth) {           // <-- ADDED: Auto-clear dead tokens on 401
+            localStorage.removeItem("dare2mate_token");         // <-- ADDED
+            sessionStorage.removeItem("dare2mate_username");    // <-- ADDED
+        }                                                       // <-- ADDED
 
         let message =
             data.message ||
@@ -135,13 +144,17 @@ function requireAuthentication() {
 
 async function registerUser(username, password) {
 
-    return apiRequest(API.register, {
-        method: "POST",
-        body: JSON.stringify({
-            username,
-            password
-        })
-    });
+    return apiRequest(
+        API.register,
+        {
+            method: "POST",
+            body: JSON.stringify({
+                username,
+                password
+            })
+        },
+        false // <-- CHANGED: Do not send Authorization header on registration
+    );
 }
 
 
@@ -151,13 +164,17 @@ async function registerUser(username, password) {
 
 async function loginUser(username, password) {
 
-    const data = await apiRequest(API.login, {
-        method: "POST",
-        body: JSON.stringify({
-            username,
-            password
-        })
-    });
+    const data = await apiRequest(
+        API.login,
+        {
+            method: "POST",
+            body: JSON.stringify({
+                username,
+                password
+            })
+        },
+        false // <-- CHANGED: Do not send Authorization header on login
+    );
 
     if (!data.token) {
         throw new Error(
