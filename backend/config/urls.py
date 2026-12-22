@@ -1,9 +1,16 @@
-﻿
 from django.contrib import admin
+from django.http import JsonResponse          # <-- ADDED
 from django.urls import include, path
 
 
+def health_check(request):                    # <-- ADDED
+    return JsonResponse({"status": "ok"})     # <-- ADDED
+
+
 urlpatterns = [
+    # Health check endpoint for keep-alive pings
+    path("health/", health_check),            # <-- ADDED
+
     # Django administration
     path("admin/", admin.site.urls),
 
