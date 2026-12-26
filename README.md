@@ -2,9 +2,13 @@
 
 ### An AI-Powered Chess Platform with a Custom History-Aware Deep Learning Model
 
-\<p align="center">   \<strong>Challenge the AI. Test Your Strategy. Dare to Mate!\</strong> \</p>
+<p align="center">
+  <strong>Challenge the AI. Test Your Strategy. Dare to Mate!</strong>
+</p>
 
-\<p align="center">   A chess platform powered by a custom-trained Convolutional Neural Network (CNN) that predicts chess moves using board positions and recent move history. \</p>
+<p align="center">
+  A chess platform powered by a custom-trained Convolutional Neural Network (CNN) that predicts chess moves using board positions and recent move history.
+</p>
 
 ---
 
@@ -149,7 +153,7 @@ flowchart TD
     G --> J[Tactical Risk Evaluation]
 
     F --> K[python-chess]
-    D --> L[PostgreSQL Database]
+    D --> L[Database]
 
     L --> M[Users]
     L --> N[Games and Moves]
@@ -186,17 +190,17 @@ The model uses a Convolutional Neural Network with residual blocks to extract ch
 
 **Model configuration:**
 
-| Parameter           | Value             |
-| ------------------- | ----------------- |
-| Framework           | PyTorch           |
-| Model Type          | History-Aware CNN |
-| Input Channels      | 26                |
-| Chessboard Size     | 8 × 8             |
-| CNN Channels        | 32                |
-| Residual Blocks     | 3                 |
-| Hidden Features     | 256               |
-| Dropout             | 0.3               |
-| Output Move Classes | 1,776             |
+| Parameter | Value |
+|---|---|
+| Framework | PyTorch |
+| Model Type | History-Aware CNN |
+| Input Channels | 26 |
+| Chessboard Size | 8 × 8 |
+| CNN Channels | 32 |
+| Residual Blocks | 3 |
+| Hidden Features | 256 |
+| Dropout | 0.3 |
+| Output Move Classes | 1,776 |
 
 ### Input Representation
 
@@ -266,11 +270,11 @@ The repository includes a held-out evaluation containing 3,956 chess positions.
 
 The recorded results compare the original CNN predictions against tactically adjusted predictions.
 
-| Metric         | Original CNN | Tactical Adjustment |
-| -------------- | -----------: | ------------------: |
-| Top-1 Accuracy |       32.76% |              34.15% |
-| Top-3 Accuracy |       51.87% |              54.42% |
-| Top-5 Accuracy |       59.96% |              62.29% |
+| Metric | Original CNN | Tactical Adjustment |
+|---|---:|---:|
+| Top-1 Accuracy | 32.76% | 34.15% |
+| Top-3 Accuracy | 51.87% | 54.42% |
+| Top-5 Accuracy | 59.96% | 62.29% |
 
 These values represent agreement with historical target moves in the evaluation dataset. They should not be interpreted as chess Elo ratings or proof of playing strength.
 
@@ -280,49 +284,59 @@ These values represent agreement with historical target moves in the evaluation 
 
 ### Frontend
 
-| Technology      | Purpose                              |
-| --------------- | ------------------------------------ |
-| HTML5           | Application structure                |
-| CSS3            | User interface styling               |
-| JavaScript      | Frontend functionality               |
+| Technology | Purpose |
+|---|---|
+| HTML5 | Application structure |
+| CSS3 | User interface styling |
+| JavaScript | Frontend functionality |
 | Chess.js 0.10.3 | Chessboard move and game interaction |
 
 ### Backend
 
-| Technology                  | Purpose                       |
-| --------------------------- | ----------------------------- |
-| Python                      | Backend programming language  |
-| Django                      | Backend web framework         |
-| Django REST Framework       | REST API development          |
-| Django Token Authentication | API authentication            |
-| django-cors-headers         | Cross-origin resource sharing |
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming language |
+| Django | Backend web framework |
+| Django REST Framework | REST API development |
+| Django Token Authentication | API authentication |
+| django-cors-headers | Cross-origin resource sharing |
 
 ### Artificial Intelligence and Machine Learning
 
-| Technology   | Purpose                      |
-| ------------ | ---------------------------- |
-| PyTorch      | Deep learning framework      |
-| CNN          | Chess move prediction        |
-| NumPy        | Numerical operations         |
-| Pandas       | Dataset processing           |
+| Technology | Purpose |
+|---|---|
+| PyTorch | Deep learning framework |
+| CNN | Chess move prediction |
+| NumPy | Numerical operations |
+| Pandas | Dataset processing |
 | python-chess | Chessboard and move handling |
 
 ### Database
 
-| Technology | Purpose                        |
-| ---------- | ------------------------------ |
+| Technology | Purpose |
+|---|---|
+| SQLite | Local development database |
 | PostgreSQL | Production relational database |
-| Neon       | Managed PostgreSQL hosting     |
+| Neon | Managed PostgreSQL hosting for production |
+
+**Database Configuration:**
+
+Dare2Mate uses different databases depending on the environment:
+
+- **Local Development:** SQLite
+- **Production Deployment:** PostgreSQL hosted on Neon
+
+Django ORM manages database operations in both environments.
 
 ### Deployment and Hosting
 
-| Technology       | Purpose                        |
-| ---------------- | ------------------------------ |
-| Cloudflare Pages | Frontend hosting               |
-| Render           | Backend hosting                |
-| Neon             | Cloud PostgreSQL database      |
-| Gunicorn         | Python WSGI application server |
-| WhiteNoise       | Static file serving            |
+| Technology | Purpose |
+|---|---|
+| Cloudflare Pages | Frontend hosting |
+| Render | Backend hosting |
+| Neon | Cloud PostgreSQL database |
+| Gunicorn | Python WSGI application server |
+| WhiteNoise | Static file serving |
 
 ---
 
@@ -449,6 +463,20 @@ Dare2Mate/
 
 Dare2Mate uses Django ORM to manage application data.
 
+### Database Environments
+
+| Environment | Database |
+|---|---|
+| Local Development | SQLite |
+| Production | PostgreSQL |
+| Production Database Hosting | Neon |
+
+During local development, Django stores application data in the SQLite database.
+
+For production deployment, the backend connects to the PostgreSQL database hosted on Neon using the production database configuration.
+
+Django ORM provides a consistent way to interact with both databases.
+
 ### Main Database Models
 
 #### 1. User
@@ -523,43 +551,43 @@ http://127.0.0.1:8000/api/
 
 ### Health Check
 
-| Method | Endpoint   | Description           |
-| ------ | ---------- | --------------------- |
-| GET    | `/health/` | Backend health status |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health/` | Backend health status |
 
 ### Account APIs
 
-| Method | Endpoint                   | Description           |
-| ------ | -------------------------- | --------------------- |
-| POST   | `/accounts/register/`      | Register a new user   |
-| POST   | `/accounts/login/`         | Authenticate user     |
-| POST   | `/accounts/logout/`        | Logout user           |
-| GET    | `/accounts/profile/`       | Retrieve user profile |
-| PATCH  | `/accounts/profile/`       | Update user profile   |
-| GET    | `/accounts/admin/players/` | Retrieve player list  |
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/accounts/register/` | Register a new user |
+| POST | `/accounts/login/` | Authenticate user |
+| POST | `/accounts/logout/` | Logout user |
+| GET | `/accounts/profile/` | Retrieve user profile |
+| PATCH | `/accounts/profile/` | Update user profile |
+| GET | `/accounts/admin/players/` | Retrieve player list |
 
 ### Chess Game APIs
 
-| Method | Endpoint                   | Description           |
-| ------ | -------------------------- | --------------------- |
-| POST   | `/games/`                  | Create a chess game   |
-| GET    | `/games/history/`          | Retrieve game history |
-| GET    | `/games/{game_id}/`        | Retrieve game details |
-| POST   | `/games/{game_id}/move/`   | Submit a chess move   |
-| POST   | `/games/{game_id}/resign/` | Resign from a game    |
-| GET    | `/games/admin/`            | Admin game history    |
-| GET    | `/games/admin/{game_id}/`  | Admin game details    |
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/games/` | Create a chess game |
+| GET | `/games/history/` | Retrieve game history |
+| GET | `/games/{game_id}/` | Retrieve game details |
+| POST | `/games/{game_id}/move/` | Submit a chess move |
+| POST | `/games/{game_id}/resign/` | Resign from a game |
+| GET | `/games/admin/` | Admin game history |
+| GET | `/games/admin/{game_id}/` | Admin game details |
 
 ### Notification APIs
 
-| Method | Endpoint                                  | Description               |
-| ------ | ----------------------------------------- | ------------------------- |
-| GET    | `/notifications/`                         | Retrieve notifications    |
-| POST   | `/notifications/{id}/read/`               | Mark notification as read |
-| POST   | `/notifications/admin/send-message/`      | Send player message       |
-| GET    | `/notifications/admin/history/`           | Notification history      |
-| POST   | `/notifications/admin/create-invitation/` | Create owner invitation   |
-| GET    | `/notifications/admin/invitations/`       | Retrieve invitations      |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/notifications/` | Retrieve notifications |
+| POST | `/notifications/{id}/read/` | Mark notification as read |
+| POST | `/notifications/admin/send-message/` | Send player message |
+| GET | `/notifications/admin/history/` | Notification history |
+| POST | `/notifications/admin/create-invitation/` | Create owner invitation |
+| GET | `/notifications/admin/invitations/` | Retrieve invitations |
 
 Protected endpoints use token-based authentication.
 
@@ -644,22 +672,28 @@ Open the frontend URL in your browser.
 
 **Important:** Both terminals must remain active while using the locally running application.
 
+### Local Database – SQLite
+
+The local development environment uses SQLite.
+
+Django uses the SQLite database configured in the local settings. You do not need to install or run a separate database server for local development.
+
 The commands above reflect the current Windows development setup. If you clone the project into a different directory, update the paths accordingly.
 
 ---
 
 ## 🌐 Production Deployment Architecture
 
-Dare2Mate uses a cloud-based deployment architecture with separate frontend hosting, backend hosting and database hosting.
-Live weblink: https://dare2mate.amankanojiya627.workers.dev/
+Dare2Mate uses a cloud-based deployment architecture with separate frontend hosting, backend hosting and database hosting.  
+Live link: https://dare2mate.amankanojiya627.workers.dev/
 
 ### Deployment Services
 
-| Component | Platform         | Purpose                     |
-| --------- | ---------------- | --------------------------- |
-| Frontend  | Cloudflare Pages | Static frontend hosting     |
-| Backend   | Render           | Django application hosting  |
-| Database  | Neon             | Managed PostgreSQL database |
+| Component | Platform | Purpose |
+|---|---|---|
+| Frontend | Cloudflare Pages | Static frontend hosting |
+| Backend | Render | Django application hosting |
+| Database | Neon PostgreSQL | Production database hosting |
 
 ### Deployment Architecture
 
@@ -700,15 +734,15 @@ Render hosts the backend application and provides:
 
 Gunicorn is used as the production WSGI application server.
 
-### 3. Database Deployment – Neon
+### 3. Database Deployment – Neon PostgreSQL
 
-Dare2Mate uses Neon as its managed PostgreSQL database provider.
+Dare2Mate uses Neon as its managed PostgreSQL database provider in production.
 
 Neon provides cloud-hosted PostgreSQL database infrastructure.
 
 The Django backend connects to Neon through the PostgreSQL database connection configuration.
 
-The database stores:
+The production database stores:
 
 - User accounts.
 - Player profiles.
@@ -718,26 +752,38 @@ The database stores:
 - Notifications.
 - Owner-match invitation records.
 
+### Database Configuration Across Environments
+
+```mermaid
+flowchart TD
+    A[Dare2Mate Application] --> B{Environment}
+    B -->|Local Development| C[SQLite Database]
+    B -->|Production Deployment| D[Render Backend]
+    D --> E[Neon PostgreSQL Database]
+```
+
+The application uses SQLite during local development and PostgreSQL when deployed to production. This allows local development without a separate database server while using a managed PostgreSQL service in production.
+
 ### Production Environment Configuration
 
 The deployed application uses environment-based configuration.
 
 Important environment variables include:
 
-| Variable                   | Description                    |
-| -------------------------- | ------------------------------ |
-| `DJANGO_SECRET_KEY`        | Django secret key              |
-| `DJANGO_DEBUG`             | Debug mode                     |
-| `ALLOWED_HOSTS`            | Allowed backend hostnames      |
-| `CORS_ALLOWED_ORIGINS`     | Allowed frontend origins       |
-| `DATABASE_URL`             | Neon PostgreSQL connection URL |
-| `EMAIL_HOST`               | SMTP server                    |
-| `EMAIL_PORT`               | SMTP port                      |
-| `EMAIL_HOST_USER`          | SMTP username                  |
-| `EMAIL_HOST_PASSWORD`      | SMTP password or app password  |
-| `DEFAULT_FROM_EMAIL`       | Default sender address         |
-| `OWNER_NOTIFICATION_EMAIL` | Owner notification email       |
-| `OWNER_LICHESS_URL`        | Owner's Lichess profile URL    |
+| Variable | Description |
+|---|---|
+| `DJANGO_SECRET_KEY` | Django secret key |
+| `DJANGO_DEBUG` | Debug mode |
+| `ALLOWED_HOSTS` | Allowed backend hostnames |
+| `CORS_ALLOWED_ORIGINS` | Allowed frontend origins |
+| `DATABASE_URL` | Neon PostgreSQL connection URL |
+| `EMAIL_HOST` | SMTP server |
+| `EMAIL_PORT` | SMTP port |
+| `EMAIL_HOST_USER` | SMTP username |
+| `EMAIL_HOST_PASSWORD` | SMTP password or app password |
+| `DEFAULT_FROM_EMAIL` | Default sender address |
+| `OWNER_NOTIFICATION_EMAIL` | Owner notification email |
+| `OWNER_LICHESS_URL` | Owner's Lichess profile URL |
 
 **Production security requirements:**
 
@@ -803,19 +849,19 @@ Potential improvements for future versions include:
 
 Dare2Mate demonstrates the practical application of several important computer science concepts:
 
-| Domain                  | Implementation                            |
-| ----------------------- | ----------------------------------------- |
-| Artificial Intelligence | Chess move prediction                     |
-| Deep Learning           | CNN and residual learning                 |
-| Machine Learning        | Training and evaluation                   |
-| Data Processing         | Historical chess datasets                 |
-| Backend Development     | Django REST Framework                     |
-| Frontend Development    | HTML, CSS and JavaScript                  |
-| Database Management     | PostgreSQL and Django ORM                 |
-| API Development         | RESTful APIs                              |
-| Game Development        | Chess move validation and game management |
-| Cloud Computing         | Cloudflare, Render and Neon               |
-| Software Engineering    | Modular application architecture          |
+| Domain | Implementation |
+|---|---|
+| Artificial Intelligence | Chess move prediction |
+| Deep Learning | CNN and residual learning |
+| Machine Learning | Training and evaluation |
+| Data Processing | Historical chess datasets |
+| Backend Development | Django REST Framework |
+| Frontend Development | HTML, CSS and JavaScript |
+| Database Management | SQLite, PostgreSQL and Django ORM |
+| API Development | RESTful APIs |
+| Game Development | Chess move validation and game management |
+| Cloud Computing | Cloudflare, Render and Neon |
+| Software Engineering | Modular application architecture |
 
 This project demonstrates how a custom deep learning model can be integrated into a complete, cloud-deployed full-stack application.
 
@@ -831,10 +877,9 @@ This project demonstrates how a custom deep learning model can be integrated int
 ---
 
 
----
 
-\<p align="center">
-&#x20; \<strong>♟️ Dare2Mate – Dare to Mate?\</strong>
-&#x20; \<br>
-&#x20; \<em>Think Strategically. Predict Intelligently. Play Fearlessly.\</em>
-\</p>
+<p align="center">
+  <strong>♟️ Dare2Mate – Dare to Mate?</strong>
+  <br>
+  <em>Think Strategically. Predict Intelligently. Play Fearlessly.</em>
+</p>
