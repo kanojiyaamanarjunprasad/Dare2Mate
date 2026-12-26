@@ -651,6 +651,7 @@ The commands above reflect the current Windows development setup. If you clone t
 ## 🌐 Production Deployment Architecture
 
 Dare2Mate uses a cloud-based deployment architecture with separate frontend hosting, backend hosting and database hosting.
+Live weblink: https://dare2mate.amankanojiya627.workers.dev/
 
 ### Deployment Services
 
